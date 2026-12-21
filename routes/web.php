@@ -54,8 +54,14 @@ Route::post('/photos/{photo}/report', [PhotoController::class, 'report'])->middl
 Route::prefix('altara-control-tower')->middleware(['auth', 'is_admin'])->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::get('/insights', [AdminInsightsController::class, 'index'])->name('insights');
-    Route::delete('/photos/{photo}', [AdminController::class, 'destroy'])->name('photos.destroy');
+    Route::post('/insights/reset', [AdminInsightsController::class, 'reset'])->name('insights.reset');
+    Route::patch('/photos/{photo}/hide', [AdminController::class, 'hide'])->name('photos.hide');
     Route::patch('/photos/{photo}/unhide', [AdminController::class, 'unhide'])->name('photos.unhide');
+    Route::delete('/photos/{photo}', [AdminController::class, 'destroy'])->name('photos.destroy');
+    Route::get('/comments', [AdminController::class, 'comments'])->name('comments');
+    Route::delete('/comments/{comment}', [AdminController::class, 'destroyComment'])->name('comments.destroy');
+    Route::get('/users', [AdminController::class, 'users'])->name('users');
+    Route::patch('/users/{user}/toggle-admin', [AdminController::class, 'toggleAdmin'])->name('users.toggle-admin');
 });
 
 // Public profile + follow
