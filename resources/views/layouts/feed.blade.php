@@ -18,7 +18,15 @@
 
     <title>{{ $title ?? 'Feed | AltaraPix' }}</title>
     <meta name="description" content="{{ $description ?? 'Feed foto virtual aviation di AltaraPix — Pixels in the Clouds.' }}">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <meta property="og:site_name" content="AltaraPix">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $title ?? 'Feed | AltaraPix' }}">
+    <meta property="og:description" content="{{ $description ?? 'Feed foto virtual aviation di AltaraPix — Pixels in the Clouds.' }}">
+    <meta property="og:image" content="{{ asset('images/og-default.png') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">

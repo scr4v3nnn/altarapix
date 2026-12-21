@@ -18,10 +18,22 @@
 
     <title>{{ $title ?? config('app.name', 'AltaraPix') }}</title>
     <meta name="description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat virtual. Pixels in the Clouds.' }}">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
+    <meta property="og:site_name" content="AltaraPix">
     @isset($meta)
         {{ $meta }}
+    @else
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $title ?? 'AltaraPix' }}">
+        <meta property="og:description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat virtual. Pixels in the Clouds.' }}">
+        <meta property="og:image" content="{{ asset('images/og-default.png') }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $title ?? 'AltaraPix' }}">
+        <meta name="twitter:description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat virtual. Pixels in the Clouds.' }}">
+        <meta name="twitter:image" content="{{ asset('images/og-default.png') }}">
     @endisset
 
     <!-- Fonts -->

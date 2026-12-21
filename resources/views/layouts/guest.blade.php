@@ -17,6 +17,7 @@
     </script>
 
     <title>{{ $title ?? config('app.name', 'AltaraPix') }}</title>
+    <meta name="description" content="{{ $description ?? 'Masuk atau daftar ke AltaraPix — galeri & database foto pesawat virtual.' }}">
 
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
