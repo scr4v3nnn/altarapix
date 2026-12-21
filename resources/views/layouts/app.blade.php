@@ -61,6 +61,7 @@
                     <h3 class="text-sm font-semibold text-gray-300">Jelajahi</h3>
                     <ul class="mt-3 space-y-2 text-sm text-gray-400">
                         <li><a href="{{ route('feed') }}" class="hover:text-cyan-400">Feed</a></li>
+                        <li><a href="{{ route('explore') }}" class="hover:text-cyan-400">Explore</a></li>
                         <li><a href="{{ route('home') }}" class="hover:text-cyan-400">Galeri</a></li>
                         <li><a href="{{ route('photos.create') }}" class="hover:text-cyan-400">Upload Foto</a></li>
                     </ul>

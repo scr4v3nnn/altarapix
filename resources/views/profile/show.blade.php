@@ -86,14 +86,26 @@
             </div>
         </div>
 
-        {{-- Posts grid --}}
-        <section class="mt-8">
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-400">Postingan</h2>
+        {{-- Tabs (owner only) --}}
+        @if ($isOwner)
+            <div class="mt-8 flex gap-1 border-b border-gray-800">
+                <a href="{{ route('profile.show', $user->username) }}"
+                   class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $tab === 'posts' ? 'border-cyan-400 text-fg' : 'border-transparent text-gray-500 hover:text-gray-300' }}">Postingan</a>
+                <a href="{{ route('profile.show', ['username' => $user->username, 'tab' => 'saved']) }}"
+                   class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $tab === 'saved' ? 'border-cyan-400 text-fg' : 'border-transparent text-gray-500 hover:text-gray-300' }}">Disimpan ({{ $stats['saved'] }})</a>
+            </div>
+        @endif
+
+        {{-- Posts / Saved grid --}}
+        <section class="mt-6">
+            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-400">{{ $tab === 'saved' ? 'Disimpan' : 'Postingan' }}</h2>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 @forelse ($photos as $p)
                     <x-photo-card :photo="$p" />
                 @empty
-                    <p class="col-span-full py-16 text-center text-gray-500">Belum ada foto yang diunggah.</p>
+                    <p class="col-span-full py-16 text-center text-gray-500">
+                        {{ $tab === 'saved' ? 'Belum ada foto yang disimpan.' : 'Belum ada foto yang diunggah.' }}
+                    </p>
                 @endforelse
             </div>
             <div class="mt-8">

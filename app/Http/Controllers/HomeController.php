@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Photo;
 use App\Models\SearchLog;
+use App\Models\User;
 use App\Models\WeeklyWinner;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -35,27 +36,53 @@ class HomeController extends Controller
             ->with('user', 'airline', 'aircraft', 'airport')
             ->withCount(['likes', 'comments']);
 
-        // Unified search: registration, airline, aircraft type, or airport.
-        if ($q = trim((string) $request->query('q'))) {
-            $query->where(function ($q2) use ($q) {
-                $q2->where('registration', 'like', "%{$q}%")
+        // Unified search: registration, airline, aircraft type, airport, or people.
+        $q = trim((string) $request->query('q'));
+        $users = collect();
+        $usersCount = 0;
+
+        if ($q !== '') {
+            $like = '%'.$q.'%';
+
+            $query->where(function ($q2) use ($like) {
+                $q2->where('registration', 'like', $like)
                     ->orWhereHas('airline', fn ($a) => $a
-                        ->where('name', 'like', "%{$q}%")
-                        ->orWhere('icao', 'like', "%{$q}%"))
+                        ->where('name', 'like', $like)
+                        ->orWhere('icao', 'like', $like))
                     ->orWhereHas('aircraft', fn ($a) => $a
-                        ->where('name', 'like', "%{$q}%"))
+                        ->where('name', 'like', $like))
                     ->orWhereHas('airport', fn ($a) => $a
-                        ->where('name', 'like', "%{$q}%")
-                        ->orWhere('iata', 'like', "%{$q}%")
-                        ->orWhere('icao', 'like', "%{$q}%"));
+                        ->where('name', 'like', $like)
+                        ->orWhere('iata', 'like', $like)
+                        ->orWhere('icao', 'like', $like));
             });
+
+            // People: match @username (with or without "@") or display name.
+            $needle = ltrim($q, '@');
+            if ($needle !== '') {
+                $usersQuery = User::query()->where(function ($u) use ($needle, $q) {
+                    $u->where('username', 'like', "%{$needle}%")
+                        ->orWhere('name', 'like', "%{$q}%");
+                });
+
+                $usersCount = (clone $usersQuery)->count();
+
+                $users = $usersQuery
+                    ->withCount(['followers', 'photos' => fn ($p) => $p->where('status', 'visible')])
+                    ->orderByDesc('followers_count')
+                    ->orderBy('name')
+                    ->limit(9)
+                    ->get();
+            }
         }
 
         $photos = $query->orderByDesc('created_at')->paginate(12)->withQueryString();
 
         if ($q !== '') {
-            SearchLog::record($q, $photos->total(), $request->user()?->id);
+            SearchLog::record($q, $photos->total() + $usersCount, $request->user()?->id);
         }
+
+        $followingIds = $request->user()?->following()->pluck('users.id')->all() ?? [];
 
         // Photo of the Week is locked every Monday (see LockWeeklyWinners).
         // Show the most recently completed week's locked winner; before the
@@ -91,6 +118,6 @@ class HomeController extends Controller
             $topWeekRange = null;
         }
 
-        return view('home', compact('photos', 'topPhotos', 'topWeekRange'))->render();
+        return view('home', compact('photos', 'topPhotos', 'topWeekRange', 'users', 'usersCount', 'q', 'followingIds'))->render();
     }
 }

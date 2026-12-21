@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\UserFollowed;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -22,6 +23,8 @@ class FollowController extends Controller
         }
 
         $me->following()->attach($target->id);
+
+        $target->notify(new UserFollowed($me));
 
         return back()->with('success', 'Sekarang mengikuti '.$target->name.'.');
     }

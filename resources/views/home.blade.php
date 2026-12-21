@@ -2,8 +2,8 @@
     <x-slot name="title">AltaraPix — Galeri Foto Pesawat</x-slot>
 
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {{-- Top Photo of the Week --}}
-        @if ($topPhotos->isNotEmpty())
+        {{-- Top Photo of the Week (hidden while searching) --}}
+        @if ($q === '' && $topPhotos->isNotEmpty())
             <section class="mb-8">
                 <h2 class="mb-3 flex flex-wrap items-center gap-2 text-lg font-bold text-fg">
                     <span class="badge-amber">TOP</span>
@@ -27,17 +27,31 @@
                     <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
                     </svg>
-                    <input id="home-search" type="search" name="q" value="{{ request('q') }}" placeholder="Cari registrasi, maskapai, tipe pesawat, atau bandara..." class="input py-2 pl-9">
+                    <input id="home-search" type="search" name="q" value="{{ request('q') }}" placeholder="Cari registrasi, maskapai, bandara, atau @spotter..." class="input py-2 pl-9">
                 </div>
                 <div class="flex gap-2">
                     <button type="submit" class="btn-primary">Cari</button>
                     <a href="{{ route('home') }}" class="btn-outline">Reset</a>
                 </div>
             </div>
-            @if (request('q'))
-                <p class="mt-2 font-mono text-xs text-gray-500">Hasil pencarian untuk "{{ request('q') }}"</p>
+            @if ($q !== '')
+                <p class="mt-2 font-mono text-xs text-gray-500">
+                    Hasil pencarian untuk &ldquo;{{ $q }}&rdquo; &mdash; {{ number_format($photos->total()) }} foto &middot; {{ number_format($usersCount) }} spotter
+                </p>
             @endif
         </form>
+
+        {{-- Spotter results --}}
+        @if ($q !== '' && $users->isNotEmpty() && $photos->currentPage() === 1)
+            <section class="mb-8">
+                <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-400">Spotter</h2>
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($users as $u)
+                        <x-user-card :user="$u" :is-following="in_array($u->id, $followingIds ?? [], true)" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
         {{-- Grid --}}
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -45,7 +59,11 @@
                 <x-photo-card :photo="$p" />
             @empty
                 <p class="col-span-full py-20 text-center text-gray-500">
-                    Tidak ada foto ditemukan.
+                    @if ($q !== '' && $users->isNotEmpty())
+                        Tidak ada foto ditemukan.
+                    @else
+                        Tidak ada foto atau spotter ditemukan.
+                    @endif
                     <a href="{{ route('home') }}" class="text-cyan-400 hover:underline">Reset pencarian</a>
                 </p>
             @endforelse

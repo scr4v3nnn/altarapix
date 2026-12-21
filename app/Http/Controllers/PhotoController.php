@@ -9,6 +9,9 @@ use App\Models\Airline;
 use App\Models\Airport;
 use App\Models\Comment;
 use App\Models\Photo;
+use App\Notifications\CommentReplied;
+use App\Notifications\PhotoCommented;
+use App\Notifications\PhotoLiked;
 use App\Services\PhotoImageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -103,6 +106,11 @@ class PhotoController extends Controller
             $photo->likes()->create(['user_id' => $user->id]);
             $liked = true;
             $message = 'Foto disukai.';
+
+            $owner = $photo->user;
+            if ($owner && $owner->id !== $user->id) {
+                $owner->notify(new PhotoLiked($user, $photo));
+            }
         }
 
         if (request()->expectsJson()) {
@@ -124,11 +132,25 @@ class PhotoController extends Controller
         // Enforce 1-level reply within the same photo.
         abort_if($parent && ($parent->photo_id !== $photo->id || $parent->parent_id !== null), 404);
 
-        $photo->comments()->create([
-            'user_id' => Auth::id(),
+        $actor = Auth::user();
+
+        $comment = $photo->comments()->create([
+            'user_id' => $actor->id,
             'parent_id' => $parent?->id,
             'body' => $request->input('body'),
         ]);
+
+        if ($parent) {
+            $parentAuthor = $parent->user;
+            if ($parentAuthor && $parentAuthor->id !== $actor->id) {
+                $parentAuthor->notify(new CommentReplied($actor, $photo, $comment));
+            }
+        } else {
+            $photoOwner = $photo->user;
+            if ($photoOwner && $photoOwner->id !== $actor->id) {
+                $photoOwner->notify(new PhotoCommented($actor, $photo, $comment));
+            }
+        }
 
         if ($request->expectsJson()) {
             $photo->load(['comments.user']);
