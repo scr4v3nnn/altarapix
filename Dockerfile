@@ -52,4 +52,4 @@ COPY docker/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
 EXPOSE 8080
 
 # JALANKAN OPTIMIZE CACHE, MIGRATE, LALU NYALAKAN SUPERVISOR
-CMD php artisan optimize && php artisan migrate --force && /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
+CMD php artisan optimize && php artisan migrate --force && php artisan cache:clear && /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf

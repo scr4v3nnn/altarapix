@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('altarapix-theme');
+                document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
     <title>{{ $title ?? config('app.name', 'AltaraPix') }}</title>
 
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -15,9 +26,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans text-gray-200">
+    <div class="fixed right-4 top-4 z-50">
+        <x-theme-toggle />
+    </div>
     <div class="flex min-h-screen flex-col items-center justify-center bg-ink-950 px-4 py-10">
         <a href="{{ route('home') }}" class="mb-8 flex items-center gap-2">
-            <span class="text-2xl font-bold text-white">Altara<span class="text-cyan-400">Pix</span></span>
+            <span class="text-2xl font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
         </a>
 
         <div class="card w-full max-w-md p-6 sm:p-8">

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'airport_id',
     'registration',
     'image_path',
+    'feed_path',
     'thumbnail_path',
     'status',
     'taken_at',
@@ -64,6 +65,11 @@ class Photo extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
+    }
+
+    public function saves(): HasMany
+    {
+        return $this->hasMany(Save::class);
     }
 
     public function scopeVisible(Builder $query): Builder

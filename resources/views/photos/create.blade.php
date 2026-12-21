@@ -2,7 +2,7 @@
     <x-slot name="title">Upload Foto | AltaraPix</x-slot>
 
     <div class="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
-        <h1 class="text-xl font-bold text-white">Upload Foto</h1>
+        <h1 class="text-xl font-bold text-fg">Upload Foto</h1>
         <p class="mt-1 text-sm text-gray-500">
             Foto langsung tayang setelah diunggah. Maks 5 upload/jam, file maks 5MB (.jpg / .jpeg / .png).
         </p>

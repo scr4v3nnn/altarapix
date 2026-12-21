@@ -5,7 +5,7 @@
         {{-- Top Photo of the Week --}}
         @if ($topPhotos->isNotEmpty())
             <section class="mb-8">
-                <h2 class="mb-3 flex flex-wrap items-center gap-2 text-lg font-bold text-white">
+                <h2 class="mb-3 flex flex-wrap items-center gap-2 text-lg font-bold text-fg">
                     <span class="badge-amber">TOP</span>
                     Photo of the Week
                     @if (! empty($topWeekRange))
@@ -27,7 +27,7 @@
                     <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
                     </svg>
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari registrasi, maskapai, tipe pesawat, atau bandara..." class="input py-2 pl-9">
+                    <input id="home-search" type="search" name="q" value="{{ request('q') }}" placeholder="Cari registrasi, maskapai, tipe pesawat, atau bandara..." class="input py-2 pl-9">
                 </div>
                 <div class="flex gap-2">
                     <button type="submit" class="btn-primary">Cari</button>
@@ -55,4 +55,18 @@
             {{ $photos->links() }}
         </div>
     </div>
+
+    @push('scripts')
+        <script>
+            (function () {
+                if (new URLSearchParams(window.location.search).get('focus') === 'search') {
+                    var el = document.getElementById('home-search');
+                    if (el) {
+                        el.scrollIntoView({ block: 'center' });
+                        el.focus();
+                    }
+                }
+            })();
+        </script>
+    @endpush
 </x-app-layout>

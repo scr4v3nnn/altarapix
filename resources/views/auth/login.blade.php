@@ -1,7 +1,7 @@
 <x-guest-layout>
     <x-slot name="title">Login | AltaraPix</x-slot>
 
-    <h2 class="text-lg font-bold text-white">Login</h2>
+    <h2 class="text-lg font-bold text-fg">Login</h2>
     <p class="mt-1 text-sm text-gray-500">Masuk ke akun AltaraPix Anda.</p>
 
     @if (session('status'))

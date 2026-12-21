@@ -94,6 +94,7 @@ class DatabaseSeeder extends Seeder
                 'airport_id' => $s['airport']->id,
                 'registration' => $s['reg'],
                 'image_path' => $paths['image_path'],
+                'feed_path' => $paths['feed_path'],
                 'thumbnail_path' => $paths['thumbnail_path'],
                 'status' => 'visible',
                 'taken_at' => now()->subDays(rand(1, 60))->toDateString(),

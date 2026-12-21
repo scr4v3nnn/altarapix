@@ -10,6 +10,7 @@ use App\Models\Airport;
 use App\Models\Comment;
 use App\Models\Photo;
 use App\Services\PhotoImageService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -78,6 +79,7 @@ class PhotoController extends Controller
                 ? strtoupper(trim((string) $request->input('registration')))
                 : null,
             'image_path' => $paths['image_path'],
+            'feed_path' => $paths['feed_path'],
             'thumbnail_path' => $paths['thumbnail_path'],
             'status' => 'visible',
             'taken_at' => $request->input('taken_at'),
@@ -87,7 +89,7 @@ class PhotoController extends Controller
         return redirect()->route('photos.show', $photo)->with('success', 'Foto berhasil diunggah dan langsung tayang.');
     }
 
-    public function like(Photo $photo): RedirectResponse
+    public function like(Photo $photo): RedirectResponse|JsonResponse
     {
         $user = Auth::user();
 
@@ -95,16 +97,25 @@ class PhotoController extends Controller
 
         if ($existing) {
             $existing->delete();
-
-            return back()->with('success', 'Like dibatalkan.')->with('skip_view_increment', true);
+            $liked = false;
+            $message = 'Like dibatalkan.';
+        } else {
+            $photo->likes()->create(['user_id' => $user->id]);
+            $liked = true;
+            $message = 'Foto disukai.';
         }
 
-        $photo->likes()->create(['user_id' => $user->id]);
+        if (request()->expectsJson()) {
+            return response()->json([
+                'liked' => $liked,
+                'likes_count' => $photo->likes()->count(),
+            ]);
+        }
 
-        return back()->with('success', 'Foto disukai.')->with('skip_view_increment', true);
+        return back()->with('success', $message)->with('skip_view_increment', true);
     }
 
-    public function comment(Photo $photo, StoreCommentRequest $request): RedirectResponse
+    public function comment(Photo $photo, StoreCommentRequest $request): RedirectResponse|JsonResponse
     {
         $parent = $request->filled('parent_id')
             ? Comment::find((int) $request->input('parent_id'))
@@ -119,7 +130,54 @@ class PhotoController extends Controller
             'body' => $request->input('body'),
         ]);
 
+        if ($request->expectsJson()) {
+            $photo->load(['comments.user']);
+
+            return response()->json([
+                'ok' => true,
+                'comments_count' => $photo->comments->count(),
+                'html' => view('photos.partials.comments-sheet', ['photo' => $photo])->render(),
+            ]);
+        }
+
         return back()->with('success', 'Komentar ditambahkan.')->with('skip_view_increment', true);
+    }
+
+    public function comments(Photo $photo): JsonResponse
+    {
+        $user = Auth::user();
+        $isHidden = $photo->status !== 'visible';
+        $canViewHidden = $user && ($user->id === $photo->user_id || $user->isAdmin());
+
+        abort_if($isHidden && ! $canViewHidden, 404);
+
+        $photo->load(['comments.user']);
+
+        return response()->json([
+            'comments_count' => $photo->comments->count(),
+            'html' => view('photos.partials.comments-sheet', ['photo' => $photo])->render(),
+        ]);
+    }
+
+    public function save(Photo $photo): RedirectResponse|JsonResponse
+    {
+        $user = Auth::user();
+
+        $existing = $photo->saves()->where('user_id', $user->id)->first();
+
+        if ($existing) {
+            $existing->delete();
+            $saved = false;
+        } else {
+            $photo->saves()->create(['user_id' => $user->id]);
+            $saved = true;
+        }
+
+        if (request()->expectsJson()) {
+            return response()->json(['saved' => $saved]);
+        }
+
+        return back()->with('success', $saved ? 'Foto disimpan.' : 'Simpan dibatalkan.')->with('skip_view_increment', true);
     }
 
     public function report(Photo $photo): RedirectResponse

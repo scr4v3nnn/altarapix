@@ -34,7 +34,16 @@ class PhotoImageService
             $image->encode(new JpegEncoder(quality: 90))->toString()
         );
 
-        // 3. Bikin Thumbnail dari gambar yang UDAH di-watermark
+        // 3. Varian FEED (~1200px) untuk tampilan full-screen — lebih ringan dari asli
+        $image->scaleDown(width: 1200);
+
+        $feedPath = 'photos/'.$id.'_feed.jpg';
+        Storage::disk($disk)->put(
+            $feedPath,
+            $image->encode(new JpegEncoder(quality: 80))->toString()
+        );
+
+        // 4. Bikin Thumbnail dari gambar yang UDAH di-watermark
         // (Watermark otomatis ikut mengecil, gak perlu digambar ulang)
         $image->scaleDown(width: 600);
 
@@ -46,6 +55,7 @@ class PhotoImageService
 
         return [
             'image_path' => $originalPath,
+            'feed_path' => $feedPath,
             'thumbnail_path' => $thumbnailPath,
         ];
     }

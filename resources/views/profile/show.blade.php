@@ -35,7 +35,7 @@
                 <div class="flex items-end gap-4">
                     <img src="{{ $avatarUrl }}" alt="Avatar {{ $user->name }}" class="h-20 w-20 rounded-sm border-2 border-ink-900 bg-ink-800 object-cover sm:h-24 sm:w-24">
                     <div class="pb-1">
-                        <h1 class="text-xl font-bold text-white">{{ $user->name }}</h1>
+                        <h1 class="text-xl font-bold text-fg">{{ $user->name }}</h1>
                         <p class="font-mono text-sm text-cyan-400">&#64;{{ $user->username }}</p>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
             {{-- Stats --}}
             <div class="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
                 <div class="card p-3 text-center">
-                    <p class="font-mono text-lg font-bold text-white">{{ number_format($stats['photos']) }}</p>
+                    <p class="font-mono text-lg font-bold text-fg">{{ number_format($stats['photos']) }}</p>
                     <p class="mt-0.5 text-[11px] text-gray-500">Postingan</p>
                 </div>
                 <div class="card p-3 text-center">

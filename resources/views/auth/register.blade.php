@@ -1,7 +1,7 @@
 <x-guest-layout>
     <x-slot name="title">Register | AltaraPix</x-slot>
 
-    <h2 class="text-lg font-bold text-white">Buat Akun</h2>
+    <h2 class="text-lg font-bold text-fg">Buat Akun</h2>
     <p class="mt-1 text-sm text-gray-500">Bergabung dengan komunitas spotting AltaraPix.</p>
 
     <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-4">

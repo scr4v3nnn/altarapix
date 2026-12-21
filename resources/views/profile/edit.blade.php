@@ -4,7 +4,7 @@
     <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="text-xl font-bold text-white">Profil Saya</h1>
+                <h1 class="text-xl font-bold text-fg">Profil Saya</h1>
                 <p class="mt-1 text-sm text-gray-500">Statistik dan pengaturan akun.</p>
             </div>
             @if ($user->username)

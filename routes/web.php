@@ -2,14 +2,18 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminInsightsController;
+use App\Http\Controllers\FeedController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/feed', [FeedController::class, 'index'])->name('feed');
 
 Route::view('/about', 'about')->name('about');
 
@@ -19,8 +23,10 @@ Route::post('/photos', [PhotoController::class, 'store'])->middleware(['auth', '
 Route::get('/photos/{photo}', [PhotoController::class, 'show'])->name('photos.show');
 
 // Interactions (auth)
+Route::get('/photos/{photo}/comments', [PhotoController::class, 'comments'])->name('photos.comments.index');
 Route::post('/photos/{photo}/like', [PhotoController::class, 'like'])->middleware('auth')->name('photos.like');
 Route::post('/photos/{photo}/comments', [PhotoController::class, 'comment'])->middleware(['auth', 'throttle:10,1'])->name('photos.comments.store');
+Route::post('/photos/{photo}/save', [PhotoController::class, 'save'])->middleware('auth')->name('photos.save');
 Route::post('/photos/{photo}/report', [PhotoController::class, 'report'])->middleware('auth')->name('photos.report');
 
 // Admin — Control Tower
@@ -37,6 +43,7 @@ Route::post('/u/{username}/follow', [FollowController::class, 'toggle'])->middle
 
 // Profile (own settings)
 Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('altarapix-theme');
+                document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
     <title>{{ $title ?? config('app.name', 'AltaraPix') }}</title>
     <meta name="description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat virtual. Pixels in the Clouds.' }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -25,7 +36,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans text-gray-200">
-    <div class="flex min-h-screen flex-col">
+    <div class="flex min-h-screen flex-col pb-16 md:pb-0">
         @include('layouts.navigation')
 
         <main class="flex-1">
@@ -36,7 +47,7 @@
             <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-lg font-bold text-white">Altara<span class="text-cyan-400">Pix</span></span>
+                        <span class="text-lg font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
                     </div>
                     <p class="mt-2 font-mono text-xs text-gray-500">Pixels in the Clouds.</p>
                     <p class="mt-4 text-xs text-gray-600">&copy; {{ date('Y') }} AltaraPix. All rights reserved.</p>
@@ -65,6 +76,8 @@
                 </div>
             </div>
         </footer>
+
+        @include('layouts.bottom-nav')
     </div>
 
     <x-toast />

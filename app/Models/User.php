@@ -59,6 +59,11 @@ class User extends Authenticatable
         return $this->hasMany(Report::class);
     }
 
+    public function saves(): HasMany
+    {
+        return $this->hasMany(Save::class);
+    }
+
     /** Users who follow this user. */
     public function followers(): BelongsToMany
     {

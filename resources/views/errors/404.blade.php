@@ -17,7 +17,7 @@
     </svg>
 
     <h1 class="mt-6 font-mono text-7xl font-bold text-cyan-400">404</h1>
-    <p class="mt-2 text-2xl font-bold text-white">Pesawat Nyasar</p>
+    <p class="mt-2 text-2xl font-bold text-fg">Pesawat Nyasar</p>
     <p class="mt-2 max-w-md text-sm text-gray-500">
         Halaman yang Anda cari tidak ditemukan — mungkin sudah lepas landas dari radar kami.
     </p>

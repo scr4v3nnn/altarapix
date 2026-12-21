@@ -3,6 +3,106 @@
 @tailwind utilities;
 
 @layer base {
+    /* ---------- Theme tokens: DARK (default) ---------- */
+    :root {
+        color-scheme: dark;
+
+        --c-ink-950: 18 18 18;
+        --c-ink-900: 26 26 26;
+        --c-ink-850: 31 31 31;
+        --c-ink-800: 36 36 36;
+        --c-ink-750: 42 42 42;
+        --c-ink-700: 54 54 54;
+
+        --c-gray-50: 249 250 251;
+        --c-gray-100: 243 244 246;
+        --c-gray-200: 229 231 235;
+        --c-gray-300: 209 213 219;
+        --c-gray-400: 156 163 175;
+        --c-gray-500: 107 114 128;
+        --c-gray-600: 75 85 99;
+        --c-gray-700: 55 65 81;
+        --c-gray-800: 31 41 55;
+        --c-gray-900: 17 24 39;
+
+        --c-fg: 249 250 251;
+
+        --c-cyan-300: 103 232 249;
+        --c-cyan-400: 34 211 238;
+        --c-cyan-500: 6 182 212;
+        --c-cyan-950: 8 51 68;
+
+        --c-amber-300: 252 211 77;
+        --c-amber-400: 251 191 36;
+        --c-amber-500: 245 158 11;
+
+        --c-red-200: 254 202 202;
+        --c-red-400: 248 113 113;
+        --c-red-500: 239 68 68;
+        --c-red-600: 220 38 38;
+        --c-red-700: 185 28 28;
+
+        --c-green-200: 187 247 208;
+        --c-green-300: 134 239 172;
+        --c-green-400: 74 222 128;
+        --c-green-500: 34 197 94;
+        --c-green-600: 22 163 74;
+
+        --scroll-track: #121212;
+        --scroll-thumb: #3f3f46;
+        --scroll-thumb-hover: #52525b;
+    }
+
+    /* ---------- Theme tokens: LIGHT ---------- */
+    [data-theme='light'] {
+        color-scheme: light;
+
+        --c-ink-950: 245 246 248;
+        --c-ink-900: 255 255 255;
+        --c-ink-850: 248 250 252;
+        --c-ink-800: 241 245 249;
+        --c-ink-750: 232 236 242;
+        --c-ink-700: 203 213 225;
+
+        --c-gray-50: 248 250 252;
+        --c-gray-100: 15 23 42;
+        --c-gray-200: 30 41 59;
+        --c-gray-300: 51 65 85;
+        --c-gray-400: 71 85 105;
+        --c-gray-500: 100 116 139;
+        --c-gray-600: 148 163 184;
+        --c-gray-700: 203 213 225;
+        --c-gray-800: 226 232 240;
+        --c-gray-900: 15 23 42;
+
+        --c-fg: 15 23 42;
+
+        --c-cyan-300: 14 116 144;
+        --c-cyan-400: 8 145 178;
+        --c-cyan-500: 6 182 212;
+        --c-cyan-950: 207 250 254;
+
+        --c-amber-300: 180 83 9;
+        --c-amber-400: 217 119 6;
+        --c-amber-500: 245 158 11;
+
+        --c-red-200: 185 28 28;
+        --c-red-400: 220 38 38;
+        --c-red-500: 239 68 68;
+        --c-red-600: 220 38 38;
+        --c-red-700: 185 28 28;
+
+        --c-green-200: 22 101 52;
+        --c-green-300: 21 128 61;
+        --c-green-400: 22 163 74;
+        --c-green-500: 34 197 94;
+        --c-green-600: 22 163 74;
+
+        --scroll-track: #eef1f5;
+        --scroll-thumb: #cbd5e1;
+        --scroll-thumb-hover: #94a3b8;
+    }
+
     html {
         @apply bg-ink-950;
     }
@@ -15,24 +115,28 @@
         @apply bg-cyan-500/30 text-white;
     }
 
-    /* Slim dark scrollbar */
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Slim theme-aware scrollbar */
     * {
         scrollbar-width: thin;
-        scrollbar-color: #3f3f46 #121212;
+        scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     }
     *::-webkit-scrollbar {
         width: 10px;
         height: 10px;
     }
     *::-webkit-scrollbar-track {
-        background: #121212;
+        background: var(--scroll-track);
     }
     *::-webkit-scrollbar-thumb {
-        background: #3f3f46;
-        border: 2px solid #121212;
+        background: var(--scroll-thumb);
+        border: 2px solid var(--scroll-track);
     }
     *::-webkit-scrollbar-thumb:hover {
-        background: #52525b;
+        background: var(--scroll-thumb-hover);
     }
 }
 
@@ -83,5 +187,13 @@
 
     .badge-amber {
         @apply badge bg-amber-500/10 text-amber-300 border border-amber-500/30;
+    }
+
+    .feed-scroll {
+        scrollbar-width: none;
+    }
+
+    .feed-scroll::-webkit-scrollbar {
+        display: none;
     }
 }

@@ -4,7 +4,7 @@
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="text-xl font-bold text-white">Control Tower</h1>
+                <h1 class="text-xl font-bold text-fg">Control Tower</h1>
                 <p class="mt-1 text-sm text-gray-500">Panel moderasi — semua foto termasuk yang hidden.</p>
             </div>
             <a href="{{ route('admin.insights') }}" class="btn-outline !py-1.5">Insights &rarr;</a>
