@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminInsightsController;
 use App\Http\Controllers\FeedController;
@@ -15,7 +16,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/feed', [FeedController::class, 'index'])->name('feed');
 
-Route::view('/about', 'about')->name('about');
+Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 // Photos (public browse + detail)
 Route::get('/photos/create', [PhotoController::class, 'create'])->middleware('auth')->name('photos.create');
