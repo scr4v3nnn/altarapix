@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'aircraft_id',
     'airport_id',
     'registration',
-    'is_virtual',
     'image_path',
     'thumbnail_path',
     'status',
@@ -27,7 +26,6 @@ class Photo extends Model
     protected function casts(): array
     {
         return [
-            'is_virtual' => 'boolean',
             'taken_at' => 'date',
             'views_count' => 'integer',
         ];

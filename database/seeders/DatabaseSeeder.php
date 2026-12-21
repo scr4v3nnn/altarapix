@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
     {
         $admin = User::create([
             'name' => 'Admin AltaraPix',
+            'username' => 'admin',
+            'bio' => 'Maintainer AltaraPix.',
             'email' => 'admin@altarapix.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
@@ -25,6 +27,8 @@ class DatabaseSeeder extends Seeder
 
         $spotterA = User::create([
             'name' => 'Spotter Alpha',
+            'username' => 'spotter-alpha',
+            'bio' => 'Virtual spotter. Sim: MSFS 2024.',
             'email' => 'spotter.alpha@altarapix.com',
             'password' => Hash::make('password'),
             'role' => 'user',
@@ -32,18 +36,20 @@ class DatabaseSeeder extends Seeder
 
         $spotterB = User::create([
             'name' => 'Spotter Bravo',
+            'username' => 'spotter-bravo',
+            'bio' => 'Suka screenshot sunset di simulator.',
             'email' => 'spotter.bravo@altarapix.com',
             'password' => Hash::make('password'),
             'role' => 'user',
         ]);
 
-        // 3 real + 3 virtual airlines
-        $garuda = Airline::create(['name' => 'Garuda Indonesia', 'icao' => 'GIA', 'is_virtual' => false]);
-        $lion = Airline::create(['name' => 'Lion Air', 'icao' => 'LNI', 'is_virtual' => false]);
-        $citilink = Airline::create(['name' => 'Citilink', 'icao' => 'CTV', 'is_virtual' => false]);
-        $nva = Airline::create(['name' => 'Nusantara Virtual', 'icao' => 'NVA', 'is_virtual' => true]);
-        $gva = Airline::create(['name' => 'Garuda Virtual', 'icao' => 'GVL', 'is_virtual' => true]);
-        $sky = Airline::create(['name' => 'Sky Archipelago', 'icao' => 'SKY', 'is_virtual' => true]);
+        // 6 airlines (real-world + virtual airlines, all in virtual aviation)
+        $garuda = Airline::create(['name' => 'Garuda Indonesia', 'icao' => 'GIA']);
+        $lion = Airline::create(['name' => 'Lion Air', 'icao' => 'LNI']);
+        $citilink = Airline::create(['name' => 'Citilink', 'icao' => 'CTV']);
+        $nva = Airline::create(['name' => 'Nusantara Virtual', 'icao' => 'NVA']);
+        $gva = Airline::create(['name' => 'Garuda Virtual', 'icao' => 'GVL']);
+        $sky = Airline::create(['name' => 'Sky Archipelago', 'icao' => 'SKY']);
 
         // 5 aircraft types
         $b738 = Aircraft::create(['name' => 'Boeing 737-800']);
@@ -60,18 +66,18 @@ class DatabaseSeeder extends Seeder
         $upg = Airport::create(['name' => 'Sultan Hasanuddin International', 'iata' => 'UPG', 'icao' => 'WAAA', 'latitude' => -5.0616, 'longitude' => 119.5540]);
 
         $specs = [
-            ['airline' => $garuda, 'aircraft' => $b738, 'airport' => $cgk, 'reg' => 'PK-GFM', 'virtual' => false, 'desc' => 'Garuda Indonesia 737-800 berputar menuju runway 25L Soekarno-Hatta.'],
-            ['airline' => $lion, 'aircraft' => $b738, 'airport' => $sub, 'reg' => 'PK-LKH', 'virtual' => false, 'desc' => 'Lion Air lepas landas dari Juanda, senja hari.'],
-            ['airline' => $citilink, 'aircraft' => $a320, 'airport' => $dps, 'reg' => 'PK-GQA', 'virtual' => false, 'desc' => 'Citilink A320 final approach Ngurah Rai.'],
-            ['airline' => $garuda, 'aircraft' => $a330, 'airport' => $upg, 'reg' => 'PK-GPZ', 'virtual' => false, 'desc' => 'Garuda A330-300 parkir di apron Sultan Hasanuddin.'],
-            ['airline' => $lion, 'aircraft' => $b777, 'airport' => $kno, 'reg' => 'PK-LHG', 'virtual' => false, 'desc' => 'Boeing 777 heavy departure Kualanamu.'],
-            ['airline' => $citilink, 'aircraft' => $atr72, 'airport' => $sub, 'reg' => 'PK-GJQ', 'virtual' => false, 'desc' => 'Citilink ATR 72-600 regional hop.'],
-            ['airline' => $nva, 'aircraft' => $a320, 'airport' => $cgk, 'reg' => 'NVA-204', 'virtual' => true, 'desc' => 'Nusantara Virtual A320 route CGK-DPS (sim).'],
-            ['airline' => $gva, 'aircraft' => $b738, 'airport' => $dps, 'reg' => 'PK-GVA', 'virtual' => true, 'desc' => 'Garuda Virtual 737-800 fly-in Bali.'],
-            ['airline' => $sky, 'aircraft' => $a330, 'airport' => $upg, 'reg' => 'SKY-330', 'virtual' => true, 'desc' => 'Sky Archipelago A330 long haul virtual.'],
-            ['airline' => $nva, 'aircraft' => $atr72, 'airport' => $kno, 'reg' => 'NVA-072', 'virtual' => true, 'desc' => 'Nusantara Virtual ATR short hop Sumatra.'],
-            ['airline' => $sky, 'aircraft' => $b777, 'airport' => $cgk, 'reg' => 'SKY-777', 'virtual' => true, 'desc' => 'Sky Archipelago 777 virtual long haul.'],
-            ['airline' => $gva, 'aircraft' => $a320, 'airport' => $sub, 'reg' => 'PK-GV2', 'virtual' => true, 'desc' => 'Garuda Virtual A320 domestic leg.'],
+            ['airline' => $garuda, 'aircraft' => $b738, 'airport' => $cgk, 'reg' => 'PK-GFM', 'desc' => 'Garuda Indonesia 737-800 berputar menuju runway 25L Soekarno-Hatta.'],
+            ['airline' => $lion, 'aircraft' => $b738, 'airport' => $sub, 'reg' => 'PK-LKH', 'desc' => 'Lion Air lepas landas dari Juanda, senja hari.'],
+            ['airline' => $citilink, 'aircraft' => $a320, 'airport' => $dps, 'reg' => 'PK-GQA', 'desc' => 'Citilink A320 final approach Ngurah Rai.'],
+            ['airline' => $garuda, 'aircraft' => $a330, 'airport' => $upg, 'reg' => 'PK-GPZ', 'desc' => 'Garuda A330-300 parkir di apron Sultan Hasanuddin.'],
+            ['airline' => $lion, 'aircraft' => $b777, 'airport' => $kno, 'reg' => 'PK-LHG', 'desc' => 'Boeing 777 heavy departure Kualanamu.'],
+            ['airline' => $citilink, 'aircraft' => $atr72, 'airport' => $sub, 'reg' => 'PK-GJQ', 'desc' => 'Citilink ATR 72-600 regional hop.'],
+            ['airline' => $nva, 'aircraft' => $a320, 'airport' => $cgk, 'reg' => 'NVA-204', 'desc' => 'Nusantara Virtual A320 route CGK-DPS.'],
+            ['airline' => $gva, 'aircraft' => $b738, 'airport' => $dps, 'reg' => 'PK-GVA', 'desc' => 'Garuda Virtual 737-800 fly-in Bali.'],
+            ['airline' => $sky, 'aircraft' => $a330, 'airport' => $upg, 'reg' => 'SKY-330', 'desc' => 'Sky Archipelago A330 long haul virtual.'],
+            ['airline' => $nva, 'aircraft' => $atr72, 'airport' => $kno, 'reg' => 'NVA-072', 'desc' => 'Nusantara Virtual ATR short hop Sumatra.'],
+            ['airline' => $sky, 'aircraft' => $b777, 'airport' => $cgk, 'reg' => 'SKY-777', 'desc' => 'Sky Archipelago 777 virtual long haul.'],
+            ['airline' => $gva, 'aircraft' => $a320, 'airport' => $sub, 'reg' => 'PK-GV2', 'desc' => 'Garuda Virtual A320 domestic leg.'],
         ];
 
         $images = app(PhotoImageService::class);
@@ -87,7 +93,6 @@ class DatabaseSeeder extends Seeder
                 'aircraft_id' => $s['aircraft']->id,
                 'airport_id' => $s['airport']->id,
                 'registration' => $s['reg'],
-                'is_virtual' => $s['virtual'],
                 'image_path' => $paths['image_path'],
                 'thumbnail_path' => $paths['thumbnail_path'],
                 'status' => 'visible',
@@ -149,7 +154,7 @@ class DatabaseSeeder extends Seeder
 
         imagestring($im, 5, 60, 60, 'ALTARAPIX SEED '.($seed + 1), $accent);
         imagestring($im, 4, 60, 110, 'Placeholder aircraft photo', $white);
-        imagestring($im, 3, 60, 140, 'Spotting Real & Virtual Aviation', $white);
+        imagestring($im, 3, 60, 140, 'Pixels in the Clouds', $white);
 
         imagejpeg($im, $path, 90);
         imagedestroy($im);

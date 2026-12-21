@@ -29,3 +29,30 @@ if (! function_exists('photo_url')) {
         return Storage::disk(photo_disk())->url($path);
     }
 }
+
+if (! function_exists('user_avatar_url')) {
+    /**
+     * Avatar display URL with priority:
+     * 1. users.avatar_url (external URL)
+     * 2. users.avatar_path (stored file, resolved via photo_url)
+     * 3. local default avatar
+     */
+    function user_avatar_url(?object $user): string
+    {
+        if ($user) {
+            if (! empty($user->avatar_url)) {
+                return $user->avatar_url;
+            }
+
+            if (! empty($user->avatar_path)) {
+                $url = photo_url($user->avatar_path);
+
+                if ($url) {
+                    return $url;
+                }
+            }
+        }
+
+        return asset('images/default-avatar.png');
+    }
+}

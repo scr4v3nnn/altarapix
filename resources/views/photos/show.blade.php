@@ -1,6 +1,6 @@
 @php
     $ogTitle = ($photo->registration ?? 'Aircraft') . ' — ' . ($photo->airline?->name ?? 'Aviation') . ' | AltaraPix';
-    $ogDesc = $photo->description ?: ('Foto pesawat ' . ($photo->registration ?? '') . ' di AltaraPix — Spotting Real & Virtual Aviation.');
+    $ogDesc = $photo->description ?: ('Foto pesawat virtual ' . ($photo->registration ?? '') . ' di AltaraPix — Pixels in the Clouds.');
     $ogImage = url(photo_url($photo->thumbnail_path));
 @endphp
 
@@ -102,10 +102,12 @@
                         @forelse ($topLevelComments as $comment)
                             <div class="card p-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-cyan-500/20 font-mono text-xs font-bold text-cyan-300">
-                                        {{ strtoupper(substr($comment->user->name, 0, 1)) }}
-                                    </span>
-                                    <span class="text-sm font-medium text-gray-200">{{ $comment->user->name }}</span>
+                                    <img src="{{ user_avatar_url($comment->user) }}" alt="{{ $comment->user->name }}" class="h-6 w-6 rounded-sm object-cover">
+                                    @if ($comment->user->username)
+                                        <a href="{{ route('profile.show', $comment->user->username) }}" class="text-sm font-medium text-gray-200 hover:text-cyan-400">{{ $comment->user->name }}</a>
+                                    @else
+                                        <span class="text-sm font-medium text-gray-200">{{ $comment->user->name }}</span>
+                                    @endif
                                     <span class="font-mono text-xs text-gray-500">{{ $comment->created_at->diffForHumans() }}</span>
                                 </div>
                                 <p class="mt-2 text-sm text-gray-300">{{ $comment->body }}</p>
@@ -126,10 +128,12 @@
                                 @foreach ($photo->comments->where('parent_id', $comment->id) as $reply)
                                     <div class="mt-3 border-l-2 border-gray-700 pl-4">
                                         <div class="flex items-center gap-2">
-                                            <span class="flex h-5 w-5 items-center justify-center rounded-sm bg-amber-500/20 font-mono text-[10px] font-bold text-amber-300">
-                                                {{ strtoupper(substr($reply->user->name, 0, 1)) }}
-                                            </span>
-                                            <span class="text-xs font-medium text-gray-300">{{ $reply->user->name }}</span>
+                                            <img src="{{ user_avatar_url($reply->user) }}" alt="{{ $reply->user->name }}" class="h-5 w-5 rounded-sm object-cover">
+                                            @if ($reply->user->username)
+                                                <a href="{{ route('profile.show', $reply->user->username) }}" class="text-xs font-medium text-gray-300 hover:text-cyan-400">{{ $reply->user->name }}</a>
+                                            @else
+                                                <span class="text-xs font-medium text-gray-300">{{ $reply->user->name }}</span>
+                                            @endif
                                             <span class="font-mono text-[11px] text-gray-500">{{ $reply->created_at->diffForHumans() }}</span>
                                         </div>
                                         <p class="mt-1 text-sm text-gray-400">{{ $reply->body }}</p>
@@ -171,22 +175,18 @@
                             </dd>
                         </div>
                         <div class="flex items-center justify-between gap-2">
-                            <dt class="text-gray-500">Kategori</dt>
-                            <dd>
-                                @if ($photo->is_virtual)
-                                    <span class="badge-amber">VIRTUAL</span>
-                                @else
-                                    <span class="badge-cyan">REAL</span>
-                                @endif
-                            </dd>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
                             <dt class="text-gray-500">Tanggal</dt>
                             <dd class="font-mono text-gray-200">{{ $photo->taken_at?->format('d M Y') ?? '—' }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <dt class="text-gray-500">Fotografer</dt>
-                            <dd class="text-gray-200">{{ $photo->user->name }}</dd>
+                            <dd class="text-gray-200">
+                                @if ($photo->user->username)
+                                    <a href="{{ route('profile.show', $photo->user->username) }}" class="text-cyan-400 hover:underline">{{ $photo->user->name }}</a>
+                                @else
+                                    {{ $photo->user->name }}
+                                @endif
+                            </dd>
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <dt class="text-gray-500">Views</dt>

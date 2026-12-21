@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? config('app.name', 'AltaraPix') }}</title>
-    <meta name="description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat. Spotting Real & Virtual Aviation.' }}">
+    <meta name="description" content="{{ $description ?? 'AltaraPix — Galeri & database foto pesawat virtual. Pixels in the Clouds.' }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     @isset($meta)
@@ -38,7 +38,7 @@
                     <div class="flex items-center gap-2">
                         <span class="text-lg font-bold text-white">Altara<span class="text-cyan-400">Pix</span></span>
                     </div>
-                    <p class="mt-2 font-mono text-xs text-gray-500">Spotting Real &amp; Virtual Aviation.</p>
+                    <p class="mt-2 font-mono text-xs text-gray-500">Pixels in the Clouds.</p>
                     <p class="mt-4 text-xs text-gray-600">&copy; {{ date('Y') }} AltaraPix. All rights reserved.</p>
                 </div>
 

@@ -7,7 +7,7 @@
                     <path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/>
                 </svg>
                 <span class="text-lg font-bold text-white">Altara<span class="text-cyan-400">Pix</span></span>
-                <span class="hidden font-mono text-[10px] uppercase tracking-wider text-gray-500 sm:inline">Spotting Real &amp; Virtual Aviation</span>
+                <span class="hidden font-mono text-[10px] uppercase tracking-wider text-gray-500 sm:inline">Pixels in the Clouds</span>
             </a>
 
             <!-- Search (desktop) -->
@@ -33,13 +33,7 @@
                     <!-- Profile dropdown -->
                     <div x-data="{ open: false }" class="relative">
                         <button @click="open = !open" class="flex items-center gap-2 rounded-sm border border-gray-700 p-1 hover:border-gray-500">
-                            @if (Auth::user()->avatar_path)
-                                <img src="{{ photo_url(Auth::user()->avatar_path) }}" class="h-6 w-6 rounded-sm object-cover" alt="{{ Auth::user()->name }}">
-                            @else
-                                <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-cyan-500/20 font-mono text-xs font-bold text-cyan-300">
-                                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                                </span>
-                            @endif
+                            <img src="{{ user_avatar_url(Auth::user()) }}" class="h-6 w-6 rounded-sm object-cover" alt="{{ Auth::user()->name }}">
                         </button>
 
                         <div x-show="open" x-transition @click.outside="open = false" class="card absolute right-0 mt-2 w-48 overflow-hidden py-1 shadow-xl shadow-black/50">
@@ -47,6 +41,9 @@
                                 <p class="truncate text-sm font-medium text-gray-100">{{ Auth::user()->name }}</p>
                                 <p class="truncate font-mono text-xs text-gray-500">{{ Auth::user()->email }}</p>
                             </div>
+                            @if (Auth::user()->username)
+                                <a href="{{ route('profile.show', Auth::user()->username) }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-ink-800 hover:text-white">Lihat Profil Publik</a>
+                            @endif
                             <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-ink-800 hover:text-white">Profil Saya</a>
                             <a href="{{ route('photos.create') }}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-ink-800 hover:text-white">Upload Foto</a>
                             <form method="POST" action="{{ route('logout') }}">

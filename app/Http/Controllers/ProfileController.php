@@ -31,21 +31,21 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information (name, email, avatar).
+     * Update the user's profile information (name, username, bio, avatar URL, cover).
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
         $data = $request->validated();
 
-        unset($data['avatar']);
+        unset($data['cover']);
 
-        if ($request->hasFile('avatar')) {
-            if ($user->avatar_path) {
-                Storage::disk(photo_disk())->delete($user->avatar_path);
+        if ($request->hasFile('cover')) {
+            if ($user->cover_path) {
+                Storage::disk(photo_disk())->delete($user->cover_path);
             }
 
-            $data['avatar_path'] = $request->file('avatar')->store('avatars', photo_disk());
+            $data['cover_path'] = $request->file('cover')->store('covers', photo_disk());
         }
 
         $user->fill($data);

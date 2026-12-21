@@ -23,7 +23,6 @@ class StorePhotoRequest extends FormRequest
             'airport' => ['nullable', 'string', 'max:100'],
             'registration' => ['nullable', 'string', 'max:32'],
             'taken_at' => ['nullable', 'date'],
-            'is_virtual' => ['nullable', 'boolean'],
             'description' => ['nullable', 'string', 'max:2000'],
         ];
     }

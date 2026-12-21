@@ -2,8 +2,15 @@
     <x-slot name="title">Profil Saya | AltaraPix</x-slot>
 
     <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-        <h1 class="text-xl font-bold text-white">Profil Saya</h1>
-        <p class="mt-1 text-sm text-gray-500">Statistik dan pengaturan akun.</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-xl font-bold text-white">Profil Saya</h1>
+                <p class="mt-1 text-sm text-gray-500">Statistik dan pengaturan akun.</p>
+            </div>
+            @if ($user->username)
+                <a href="{{ route('profile.show', $user->username) }}" class="btn-outline">Lihat Profil Publik &rarr;</a>
+            @endif
+        </div>
 
         {{-- Stats --}}
         <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -34,15 +41,10 @@
                 @method('PATCH')
 
                 <div class="flex items-center gap-4">
-                    @if ($user->avatar_path)
-                        <img src="{{ photo_url($user->avatar_path) }}" alt="Avatar" class="h-16 w-16 rounded-sm border border-gray-700 object-cover">
-                    @else
-                        <span class="flex h-16 w-16 items-center justify-center rounded-sm bg-cyan-500/20 font-mono text-2xl font-bold text-cyan-300">
-                            {{ strtoupper(substr($user->name, 0, 1)) }}
-                        </span>
-                    @endif
+                    <img src="{{ user_avatar_url($user) }}" alt="Avatar" class="h-16 w-16 rounded-sm border border-gray-700 object-cover">
                     <div>
                         <p class="text-sm font-medium text-gray-200">{{ $user->name }}</p>
+                        <p class="font-mono text-xs text-cyan-400">&#64;{{ $user->username }}</p>
                         <p class="font-mono text-xs text-gray-500">{{ $user->email }}</p>
                         <p class="text-xs text-gray-500">
                             {{ $user->isAdmin() ? 'Role: Admin' : 'Role: User' }}
@@ -57,18 +59,45 @@
                         @error('name')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label class="label" for="email">Email</label>
-                        <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" class="input mt-1" required autocomplete="username">
-                        @error('email')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                        <label class="label" for="username">Username</label>
+                        <input id="username" type="text" name="username" value="{{ old('username', $user->username) }}" class="input mt-1 font-mono" required maxlength="20" autocomplete="username">
+                        <p class="mt-1 text-xs text-gray-500">3–20 karakter (huruf, angka, underscore, dash). URL: /u/{{ old('username', $user->username) }}</p>
+                        @error('username')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                     </div>
                 </div>
 
                 <div>
-                    <label class="label" for="avatar">Ganti Avatar</label>
-                    <input id="avatar" type="file" name="avatar" accept=".jpg,.jpeg,.png"
-                           class="input mt-1 file:mr-3 file:rounded-sm file:border-0 file:bg-ink-750 file:px-3 file:py-1.5 file:text-sm file:text-gray-200">
+                    <label class="label" for="email">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" class="input mt-1" required autocomplete="email">
+                    @error('email')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                </div>
+
+                <div>
+                    <label class="label" for="bio">Bio</label>
+                    <textarea id="bio" name="bio" rows="2" maxlength="300" class="input mt-1" placeholder="Ceritakan singkat tentang kamu...">{{ old('bio', $user->bio) }}</textarea>
+                    @error('bio')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                </div>
+
+                <div x-data="{ url: '{{ old('avatar_url', $user->avatar_url) }}' }">
+                    <label class="label" for="avatar_url">URL Foto Profil</label>
+                    <div class="mt-1 flex items-center gap-3">
+                        <img :src="url || '{{ user_avatar_url($user) }}'" alt="Preview avatar" class="h-12 w-12 rounded-sm border border-gray-700 object-cover">
+                        <input id="avatar_url" type="url" name="avatar_url" x-model="url" value="{{ old('avatar_url', $user->avatar_url) }}"
+                               placeholder="https://contoh.com/foto.jpg" class="input" maxlength="500">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Tempel URL gambar (http/https). Kosongkan untuk memakai avatar lama/default.</p>
+                    @error('avatar_url')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                </div>
+
+                <div>
+                    <label class="label" for="cover">Cover Profil</label>
+                    @if ($user->cover_path)
+                        <img src="{{ photo_url($user->cover_path) }}" alt="Cover" class="mb-2 h-24 w-full max-w-md rounded-sm border border-gray-700 object-cover">
+                    @endif
+                    <input id="cover" type="file" name="cover" accept=".jpg,.jpeg,.png"
+                           class="input file:mr-3 file:rounded-sm file:border-0 file:bg-ink-750 file:px-3 file:py-1.5 file:text-sm file:text-gray-200">
                     <p class="mt-1 text-xs text-gray-500">Opsional — .jpg / .jpeg / .png, maks 2MB.</p>
-                    @error('avatar')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                    @error('cover')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="flex items-center gap-3">

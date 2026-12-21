@@ -8,11 +8,6 @@
             loading="lazy"
             class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         >
-        <div class="absolute left-2 top-2 flex gap-1">
-            @if ($photo->is_virtual)
-                <span class="badge-amber">VIRTUAL</span>
-            @endif
-        </div>
         <div class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/90 via-black/40 to-transparent p-2">
             <span class="font-mono text-xs font-bold text-cyan-300">{{ $photo->registration ?? 'N/A' }}</span>
             <span class="flex items-center gap-2 font-mono text-[11px] text-gray-300">

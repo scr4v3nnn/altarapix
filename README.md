@@ -1,6 +1,6 @@
 # AltaraPix
 
-**Spotting Real & Virtual Aviation.** — Platform galeri & database foto pesawat (real & virtual) berbasis Laravel. Dark-mode, padat informasi, berfokus pada fotografi (referensi: JetPhotos.com).
+**Pixels in the Clouds.** — Platform galeri & database foto pesawat virtual (flight simulator) berbasis Laravel. Dark-mode, padat informasi, berfokus pada fotografi (referensi: JetPhotos.com).
 
 ---
 

@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminInsightsController;
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -29,7 +31,11 @@ Route::prefix('altara-control-tower')->middleware(['auth', 'is_admin'])->name('a
     Route::patch('/photos/{photo}/unhide', [AdminController::class, 'unhide'])->name('photos.unhide');
 });
 
-// Profile
+// Public profile + follow
+Route::get('/u/{username}', [PublicProfileController::class, 'show'])->name('profile.show');
+Route::post('/u/{username}/follow', [FollowController::class, 'toggle'])->middleware(['auth', 'throttle:30,1'])->name('follow.toggle');
+
+// Profile (own settings)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

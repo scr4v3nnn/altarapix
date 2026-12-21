@@ -3,17 +3,15 @@
 
     <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
         <h1 class="text-2xl font-bold text-white">Tentang AltaraPix</h1>
-        <p class="mt-2 font-mono text-sm text-cyan-400">Spotting Real &amp; Virtual Aviation.</p>
+        <p class="mt-2 font-mono text-sm text-cyan-400">Pixels in the Clouds.</p>
 
         <div class="card mt-6 space-y-4 p-6 text-sm leading-relaxed text-gray-300">
             <p>
-                AltaraPix adalah platform galeri &amp; database foto pesawat — tempat para spotter dan penggemar
-                penerbangan berbagi foto pesawat <strong class="text-white">real</strong> maupun
-                <strong class="text-white">virtual</strong> (simulasi penerbangan).
+                AltaraPix adalah platform galeri &amp; database foto <strong class="text-white">virtual aviation</strong> —
+                rumah bagi para flight simmer yang mengabadikan momen penerbangan dari simulator.
             </p>
             <p>
                 Setiap foto dilengkapi metadata teknis: registrasi, maskapai, tipe pesawat, dan lokasi bandara.
-                Foto virtual ditandai khusus agar komunitas bisa membedakannya dari foto dunia nyata.
             </p>
             <p>
                 AltaraPix dikembangkan dan dirawat oleh komunitas, untuk komunitas.

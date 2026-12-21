@@ -18,6 +18,14 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'username' => [
+                'required',
+                'string',
+                'alpha_dash',
+                'min:3',
+                'max:20',
+                Rule::unique('users', 'username')->ignore($this->user()->id),
+            ],
             'email' => [
                 'required',
                 'string',
@@ -26,7 +34,15 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
-    'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'bio' => ['nullable', 'string', 'max:300'],
+            'avatar_url' => [
+                'nullable',
+                'string',
+                'max:500',
+                'url:http,https',
+                'regex:/^https?:\/\//i',
+            ],
+            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ];
     }
 }

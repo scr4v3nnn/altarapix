@@ -59,12 +59,6 @@
                     <input type="date" id="taken_at" name="taken_at" value="{{ old('taken_at') }}" class="input mt-1">
                     @error('taken_at')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                 </div>
-                <div class="flex items-end">
-                    <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-300">
-                        <input type="checkbox" name="is_virtual" value="1" @checked(old('is_virtual')) class="rounded-sm border-gray-600 bg-ink-800 text-cyan-500 focus:ring-cyan-500/40">
-                        Ini penerbangan Virtual (simulator)
-                    </label>
-                </div>
             </div>
 
             <div>

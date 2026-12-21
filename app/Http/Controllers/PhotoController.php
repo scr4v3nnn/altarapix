@@ -53,11 +53,8 @@ class PhotoController extends Controller
 
         $paths = $images->store($request->file('image'), $request->user()->name);
 
-        $isVirtual = $request->boolean('is_virtual');
-
         $airline = Airline::firstOrCreate(
-            ['name' => trim((string) $request->input('airline'))],
-            ['is_virtual' => $isVirtual]
+            ['name' => trim((string) $request->input('airline'))]
         );
 
         $aircraft = null;
@@ -80,7 +77,6 @@ class PhotoController extends Controller
             'registration' => $request->filled('registration')
                 ? strtoupper(trim((string) $request->input('registration')))
                 : null,
-            'is_virtual' => $isVirtual,
             'image_path' => $paths['image_path'],
             'thumbnail_path' => $paths['thumbnail_path'],
             'status' => 'visible',
