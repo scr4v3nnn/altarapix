@@ -44,17 +44,31 @@
         </main>
 
         <footer class="mt-12 border-t border-gray-800 bg-ink-900">
-            <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
-                <div>
-                    <div class="flex items-center gap-2">
+            <div class="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
+                {{-- Brand --}}
+                <div class="col-span-2 md:col-span-1">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2">
+                        <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
                         <span class="text-lg font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
-                    </div>
-                    <p class="mt-2 font-mono text-xs text-gray-500">Pixels in the Clouds.</p>
-                    <p class="mt-4 text-xs text-gray-600">&copy; {{ date('Y') }} AltaraPix. All rights reserved.</p>
+                    </a>
+                    <p class="mt-2 font-mono text-xs text-cyan-400/80">Pixels in the Clouds.</p>
+                    <p class="mt-1 text-sm text-gray-400">Galeri &amp; database foto pesawat virtual.</p>
+                    <p class="mt-4 text-xs text-gray-600">&copy; {{ date('Y') }} AltaraPix</p>
                 </div>
 
+                {{-- Jelajahi --}}
                 <div>
-                    <h3 class="text-sm font-semibold text-gray-300">Community</h3>
+                    <h3 class="text-sm font-semibold text-gray-300">Jelajahi</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-gray-400">
+                        <li><a href="{{ route('feed') }}" class="hover:text-cyan-400">Feed</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-cyan-400">Galeri</a></li>
+                        <li><a href="{{ route('photos.create') }}" class="hover:text-cyan-400">Upload Foto</a></li>
+                    </ul>
+                </div>
+
+                {{-- Komunitas --}}
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-300">Komunitas</h3>
                     <ul class="mt-3 space-y-2 text-sm text-gray-400">
                         <li>
                             <a href="https://discord.gg/XpQk9EUz" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-cyan-400">
@@ -62,16 +76,8 @@
                                 Discord Developer
                             </a>
                         </li>
-                        <li><a href="{{ route('home') }}" class="hover:text-cyan-400">Browse Photos</a></li>
-                        <li><a href="{{ route('photos.create') }}" class="hover:text-cyan-400">Upload Photo</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-300">Tentang</h3>
-                    <ul class="mt-3 space-y-2 text-sm text-gray-400">
-                        <li><a href="{{ route('about') }}" class="hover:text-cyan-400">Tentang AltaraPix</a></li>
                         <li><a href="{{ route('about') }}#support" class="hover:text-cyan-400">Support AltaraPix</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-cyan-400">Tentang AltaraPix</a></li>
                     </ul>
                 </div>
             </div>
