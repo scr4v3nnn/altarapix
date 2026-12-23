@@ -11,17 +11,24 @@ use App\Services\PhotoImageService;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Kredensial seeder diambil dari env kalau ada; kalau nggak, password
+        // di-generate acak dan ditampilkan sekali di console (jangan hardcode).
+        $adminEmail = (string) env('SEED_ADMIN_EMAIL', 'admin@altarapix.com');
+        $adminPassword = (string) (env('SEED_ADMIN_PASSWORD') ?: Str::password(16));
+        $demoPassword = (string) (env('SEED_DEMO_PASSWORD') ?: Str::password(16));
+
         $admin = User::create([
             'name' => 'Admin AltaraPix',
             'username' => 'admin',
             'bio' => 'Maintainer AltaraPix.',
-            'email' => 'admin@altarapix.com',
-            'password' => Hash::make('password'),
+            'email' => $adminEmail,
+            'password' => Hash::make($adminPassword),
             'role' => 'admin',
         ]);
 
@@ -30,7 +37,7 @@ class DatabaseSeeder extends Seeder
             'username' => 'spotter-alpha',
             'bio' => 'Virtual spotter. Sim: MSFS 2024.',
             'email' => 'spotter.alpha@altarapix.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make($demoPassword),
             'role' => 'user',
         ]);
 
@@ -39,9 +46,16 @@ class DatabaseSeeder extends Seeder
             'username' => 'spotter-bravo',
             'bio' => 'Suka screenshot sunset di simulator.',
             'email' => 'spotter.bravo@altarapix.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make($demoPassword),
             'role' => 'user',
         ]);
+
+        if ($this->command) {
+            $this->command->info('Akun seeder (lokal saja):');
+            $this->command->line('  admin: '.$adminEmail.' / '.$adminPassword);
+            $this->command->line('  spotter-alpha: spotter.alpha@altarapix.com / '.$demoPassword);
+            $this->command->line('  spotter-bravo: spotter.bravo@altarapix.com / '.$demoPassword);
+        }
 
         // 6 airlines (real-world + virtual airlines, all in virtual aviation)
         $garuda = Airline::create(['name' => 'Garuda Indonesia', 'icao' => 'GIA']);

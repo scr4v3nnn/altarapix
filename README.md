@@ -1,6 +1,8 @@
 # AltaraPix
 
-**Pixels in the Clouds.** — Platform galeri & database foto pesawat virtual (flight simulator) berbasis Laravel. Dark-mode, padat informasi, berfokus pada fotografi (referensi: JetPhotos.com).
+**Pixels in the Clouds.** — Platform galeri & database foto pesawat **virtual aviation** (flight simulator) berbasis Laravel. Dark-mode, padat informasi, berfokus pada fotografi.
+
+> Semua foto di AltaraPix adalah **virtual aviation** (screenshot simulator) — bukan foto pesawat nyata.
 
 ---
 
@@ -9,8 +11,8 @@
 | Komponen | Versi |
 |---|---|
 | Framework | Laravel 13 (Blade) |
-| PHP | 8.3+ (diuji pada 8.5) |
-| Database | MySQL / MariaDB |
+| PHP | 8.3+ (diuji di 8.5) |
+| Database | MySQL / MariaDB (produksi: TiDB Cloud Serverless) |
 | CSS | Tailwind CSS 3 |
 | Interaktivitas | Alpine.js |
 | Peta | Leaflet.js |
@@ -18,90 +20,105 @@
 | Image | intervention/image v4 (driver GD) |
 | Storage S3 (opsional) | league/flysystem-aws-s3-v3 |
 
-> **Catatan versi:** spesifikasi awal menyebut "Laravel 11". Proyek ini dibangun di atas scaffold Laravel **13** (versi terbaru saat ini) yang sudah terinstal di mesin — seluruh fitur spesifikasi berjalan identik, hanya nomor versi framework yang lebih baru.
-
 ---
 
 ## Persyaratan
 
-- PHP 8.3+ dengan ekstensi: `pdo_mysql`, `fileinfo`, `mbstring`, **`gd`** (untuk watermark/thumbnail)
+- PHP 8.3+ dengan ekstensi: `pdo_mysql`, `fileinfo`, `mbstring`, **`gd`** (watermark/thumbnail)
 - Composer 2
 - Node.js 20+ & npm
 - MySQL/MariaDB
 
 ---
 
-## Instalasi
+## Instalasi (lokal)
 
 ```bash
-cd /home/vennn/Documents/code/altarapix
+git clone <repo-url> altarapix && cd altarapix
 
-# 1. Dependensi backend
+# Dependensi backend
 composer install
 
-# 2. Dependensi frontend + build
+# Dependensi frontend + build
 npm install
 npm run build
 
-# 3. Konfigurasi lingkungan
+# Konfigurasi lingkungan
 cp .env.example .env
 php artisan key:generate
 
-# 4. Siapkan database
-#    Buat DB 'altarapix_db' + user (sesuaikan DB_* di .env)
-php artisan migrate:fresh --seed
+# Siapkan database (mis. altarapix_db), sesuaikan DB_* di .env
+php artisan migrate --seed
 
-# 5. Symlink storage (agar foto tampil di /storage)
+# Symlink storage (agar foto tampil di /storage)
 php artisan storage:link
 
-# 6. Jalankan server
+# Jalankan server
 php artisan serve
 ```
 
 Buka `http://localhost:8000`.
 
-### ⚠️ Catatan khusus mesin ini (ekstensi GD)
+> **Catatan PHP:** pastikan `upload_max_filesize = 8M` dan `post_max_size = 10M` (agar batas 5MB milik Laravel yang menegakkan), dan ekstensi **GD** aktif (`php-gd`).
 
-Ekstensi PHP `gd` **tidak terpasang sebagai paket** di mesin ini (tidak ada sudo). `gd.so` sudah diekstrak dari paket Arch `php-gd-8.5.13-1` ke `~/.local/lib/php/modules/gd.so`, bersama pengaturan upload limit di `~/.local/lib/php/conf.d/00-gd.ini`.
+### Akun hasil seeder
 
-Jalankan server dengan:
+Seeder membuat 1 admin + 2 user demo (khusus lokal) dengan kredensial dari env:
 
-```bash
-PHP_INI_SCAN_DIR=/home/vennn/.local/lib/php/conf.d php artisan serve
-```
+| Env | Untuk |
+|---|---|
+| `SEED_ADMIN_EMAIL` | Email akun admin |
+| `SEED_ADMIN_PASSWORD` | Password akun admin |
+| `SEED_DEMO_PASSWORD` | Password user demo |
 
-**Atau, untuk instalasi permanen (disarankan, butuh password sudo):**
+Kalau env-nya kosong, password **di-generate acak** dan ditampilkan sekali di output `php artisan db:seed`. Jangan pakai akun demo di produksi — dan jangan pernah commit kredensial ke repo.
 
-```bash
-sudo pacman -S php-gd
-```
-
-lalu pastikan `upload_max_filesize = 8M` dan `post_max_size = 10M` di `/etc/php/conf.d/` (agar batas 5MB milik Laravel yang menegakkan, bukan PHP).
-
----
-
-## Akun default (hasil seeder)
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@altarapix.com` | `password` |
-| User | `spotter.alpha@altarapix.com` | `password` |
-| User | `spotter.bravo@altarapix.com` | `password` |
-
-Panel admin: **`/altara-control-tower`** (hanya role `admin`, non-admin → 403).
+Seeder juga mengisi 6 maskapai, 5 tipe pesawat, 5 bandara, dan 12 foto dummy.
 
 ---
 
 ## Fitur
 
-- **Auth & Role** — register/login/logout (Breeze), **tanpa verifikasi email** (user langsung login setelah register). Teks privasi di form register. Middleware `IsAdmin` (403).
-- **Upload foto** — langsung tayang (`visible`), validasi max 5MB (`.jpg/.jpeg/.png`), registrasi bebas (besar/kecil, dengan/tanpa strip → dinormalisasi UPPERCASE). **Nama maskapai, tipe pesawat, dan bandara diisi bebas (teks)** → otomatis find-or-create. Original + thumbnail 600px + watermark `© [Nama] - AltaraPix` kanan-bawah (JPEG 80%). Rate limit **5 upload/jam/user**.
-- **Halaman publik (Home)** — eager-loading `with('user','airline','aircraft','airport')`, section "Top Photo of the Week" (likes+komentar 7 hari), **search terpadu** (registrasi / maskapai / tipe pesawat / bandara), pagination 12/halaman, grid responsif (2 kolom HP → 4 kolom desktop).
-- **Detail foto** — foto besar, metadata monospace, peta Leaflet (lokasi bandara), **dynamic OG tag**, increment `views_count`, like (toggle), komentar (1 level reply), report (**3 laporan → auto-hide**), rate limit komentar 10/menit.
-- **Profil** — statistik (foto, likes diterima, komentar, total views), edit nama/avatar/password.
-- **Navbar/Footer** — logo, search, upload, profil, link Discord Developer. Panel admin (control tower) **tidak ditampilkan di navbar** — diakses langsung via URL `/altara-control-tower`.
-- **Halaman About** (`/about`) — profil komunitas + section Support AltaraPix dengan QRIS.
-- **404 kustom** — "Pesawat Nyasar" (dark).
+**Publik**
+
+- **Home** (`/`) — *Photo of the Week* (pemenang minggu lalu yang dikunci tiap Senin oleh scheduler; fallback rolling 7 hari sebelum lock pertama), search terpadu (registrasi, maskapai, tipe, bandara, **dan spotter** via nama/`@username`), grid responsif, pagination 12.
+- **Feed** (`/feed`) — feed vertikal full-screen ala sosmed: scroll-snap per foto, backdrop blur, like, komentar (bottom sheet), share, simpan, infinite scroll, tab **For You / Following**.
+- **Explore** (`/explore`) — tab **Foto** (filter maskapai/bandara/tipe + urut Terbaru/Populer) dan tab **Spotter** (saran follow + cari nama/username).
+- **Detail foto** — foto besar, metadata monospace, peta Leaflet, OG tag dinamis, view count, like, komentar (1 level reply), report (3 laporan → auto-hide).
+- **Profil publik** (`/u/{username}`) — cover, avatar (URL eksternal / foto / default), bio, statistik, follow, grid foto, tab **Disimpan** (khusus pemilik).
+- **Notifikasi** — like, komentar, balasan, follow, dan foto dihapus moderator; badge unread di navbar & bottom nav, polling ringan 60 detik.
+- **Tema** gelap/terang (toggle, tersimpan di localStorage) + bottom nav mobile.
+- **About** (`/about`) — tentang komunitas, panduan singkat, Support AltaraPix (QRIS).
+
+**Upload**
+
+- Langsung tayang (`visible`), maks 5MB (`.jpg/.jpeg/.png`), registrasi bebas → dinormalisasi UPPERCASE.
+- Maskapai / tipe pesawat / bandara input teks bebas → find-or-create.
+- Diproses jadi: original + thumbnail 600px + varian feed (~1200px), watermark `© [Nama] - AltaraPix`, kualitas 80%.
+- Rate limit 5 upload/jam/user.
+
+**Admin** (role `admin`; alamat panel tidak dipublikasikan & tidak ditautkan dari UI publik)
+
+- Moderasi foto: tab Semua/Visible/Hidden/Dilaporkan, cari (registrasi/uploader/maskapai), urut Terbaru/Terlaporkan/Populer/Terlama, ringkasan angka.
+- Aksi: Hide, Unhide (sekaligus bersihkan laporan), Hapus permanen + alasan → uploader dapat notifikasi; semua file (original, thumbnail, feed) ikut terhapus.
+- Moderasi komentar & manajemen user (jadikan/cabut admin; guard minimal 1 admin & tidak bisa ubah role sendiri).
+- Insights: rentang 7/30 hari/semua, pencarian kosong teratas, top 404, statistik ringkas, reset log.
+
+**Lain-lain**
+
+- SEO: `sitemap.xml` dinamis, `robots.txt` dinamis (disallow area privat), canonical, OG/Twitter default (`public/images/og-default.png`).
+- Security headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- 404 kustom "Pesawat Nyasar".
+
+---
+
+## Perintah artisan
+
+| Perintah | Fungsi |
+|---|---|
+| `php artisan photos:feed-variants` | Backfill varian feed (~1200px) untuk foto lama |
+| `php artisan weekly:lock [--week=YYYY-MM-DD]` | Kunci pemenang Photo of the Week untuk minggu yang dimaksud (dijadwalkan tiap Senin 00:05) |
+| `php artisan schedule:work` | Jalankan scheduler (di produksi/container) |
 
 ---
 
@@ -109,36 +126,33 @@ Panel admin: **`/altara-control-tower`** (hanya role `admin`, non-admin → 403)
 
 ```
 app/
-├── Models/            User, Airline, Aircraft, Airport, Photo, Like, Comment, Report
+├── Console/Commands/   LockWeeklyWinners, BackfillFeedVariants
 ├── Http/
-│   ├── Controllers/   HomeController, PhotoController, AdminController, ProfileController
-│   ├── Middleware/    IsAdmin
-│   └── Requests/      StorePhotoRequest, StoreCommentRequest, ProfileUpdateRequest
-├── Services/          PhotoImageService (upload + thumbnail + watermark)
-└── helpers.php        photo_disk(), photo_url()
+│   ├── Controllers/    Home, Feed, Explore, Photo, PublicProfile, Follow, Notification, Profile,
+│   │                   About, Sitemap, Admin, AdminInsights
+│   ├── Middleware/     IsAdmin, SecurityHeaders
+│   └── Requests/       StorePhotoRequest, StoreCommentRequest, ProfileUpdateRequest
+├── Models/             User, Airline, Aircraft, Airport, Photo, Like, Comment, Report,
+│                       Save, Follow, WeeklyWinner, SearchLog, NotFoundLog
+├── Notifications/      PhotoLiked, PhotoCommented, CommentReplied, UserFollowed, PhotoRemoved
+├── Services/           PhotoImageService
+├── View/Components/    FeedLayout
+└── helpers.php         photo_disk(), photo_url(), user_avatar_url()
 database/
-├── migrations/        8 tabel (users + 7 tabel domain)
-└── seeders/           DatabaseSeeder (admin, maskapai, pesawat, bandara, 12 foto dummy)
-resources/views/       layouts, home, photos/{show,create}, admin, profile, auth, errors/404
-public/images/qris.png QRIS placeholder
+├── migrations/
+└── seeders/            DatabaseSeeder
+resources/views/        layouts, home, feed, explore, photos, profile, notifications, admin, auth, errors,
+                        components (photo-card, user-card, confirm-modal, theme-toggle, ...)
+public/images/          qris.png, og-default.png, default-avatar.png
 ```
-
----
-
-## Cara tes manual
-
-1. `php artisan migrate:fresh --seed` → sukses tanpa error.
-2. **Upload** — login → Upload → pilih gambar, isi maskapai/tipe/bandara (teks bebas). Cek: original + thumbnail + watermark `© ... - AltaraPix` (kanan-bawah, 600px). File > 5MB → ditolak "Ukuran maksimal 5MB."
-3. **Rate limit** — upload 6× berturut → upload ke-6 ditolak (HTTP 429).
-4. **Like / Komentar / Report** — like (toggle), komentar (termasuk balasan 1 level), report dari 3 user berbeda → foto otomatis `hidden`.
-5. **OG tag** — buka halaman detail, lihat `<meta property="og:*">` di `<head>`.
-6. **QRIS & Discord** — Discord Developer di navbar + footer, QRIS + support di halaman `/about`.
-7. **Admin** — login `admin@altarapix.com` → buka URL langsung `/altara-control-tower` (tidak ada link di UI) → moderasi (unhide/hapus). User biasa → 403.
 
 ---
 
 ## Catatan teknis
 
-- Foto disimpan di disk `PHOTO_DISK` (default `public`, ter-serve via `/storage`). Untuk S3: set `PHOTO_DISK=s3` + kredensial `AWS_*` di `.env` (paket `league/flysystem-aws-s3-v3` sudah terpasang).
-- Timezone `Asia/Jakarta`, locale `id` (di `config/app.php`).
-- Tabel `aircrafts` memakai nama jamak eksplisit (Laravel memperlakukan "aircraft" sebagai uncountable) — lihat `#[Table('aircrafts')]` pada model `Aircraft`.
+- Foto disimpan di disk `PHOTO_DISK` (default `public` → `/storage`). Untuk S3/R2: `PHOTO_DISK=s3` + kredensial `AWS_*` di `.env` (`league/flysystem-aws-s3-v3` sudah terpasang).
+- Timezone `Asia/Jakarta`, locale `id`.
+- Cache halaman guest 60 detik (home) + aset Vite: jalankan `php artisan cache:clear` tiap deploy agar nama file aset baru kepakai.
+- Scheduler: di container produksi pakai `php artisan schedule:work` (sudah ada di supervisor), atau cron `* * * * * php artisan schedule:run`.
+- Tabel `aircrafts` memakai nama jamak eksplisit (Laravel menganggap "aircraft" uncountable) — lihat `#[Table('aircrafts')]` pada model `Aircraft`.
+- Tema memakai CSS variable + `data-theme` di `<html>` (tanpa rebuild per user).
