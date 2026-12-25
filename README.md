@@ -15,6 +15,7 @@
 | Database | MySQL / MariaDB (produksi: TiDB Cloud Serverless) |
 | CSS | Tailwind CSS 3 |
 | Interaktivitas | Alpine.js |
+| Tipografi | Caveat (judul), Patrick Hand (teks), Special Elite (data teknis) |
 | Peta | Leaflet.js |
 | Auth | Laravel Breeze (Blade) |
 | Image | intervention/image v4 (driver GD) |
@@ -87,7 +88,7 @@ Seeder juga mengisi 6 maskapai, 5 tipe pesawat, 5 bandara, dan 12 foto dummy.
 - **Detail foto** — foto besar, metadata monospace, peta Leaflet, OG tag dinamis, view count, like, komentar (1 level reply), report (3 laporan → auto-hide).
 - **Profil publik** (`/u/{username}`) — cover, avatar (URL eksternal / foto / default), bio, statistik, follow, grid foto, tab **Disimpan** (khusus pemilik).
 - **Notifikasi** — like, komentar, balasan, follow, dan foto dihapus moderator; badge unread di navbar & bottom nav, polling ringan 60 detik.
-- **Tema** gelap/terang (toggle, tersimpan di localStorage) + bottom nav mobile.
+- **Tema** hand-drawn sketchbook: mode terang = kertas (default) & mode gelap = papan tulis (toggle, tersimpan di localStorage) + bottom nav mobile.
 - **About** (`/about`) — tentang komunitas, panduan singkat, Support AltaraPix (QRIS).
 
 **Upload**
@@ -155,4 +156,5 @@ public/images/          qris.png, og-default.png, default-avatar.png
 - Cache halaman guest 60 detik (home) + aset Vite: jalankan `php artisan cache:clear` tiap deploy agar nama file aset baru kepakai.
 - Scheduler: di container produksi pakai `php artisan schedule:work` (sudah ada di supervisor), atau cron `* * * * * php artisan schedule:run`.
 - Tabel `aircrafts` memakai nama jamak eksplisit (Laravel menganggap "aircraft" uncountable) — lihat `#[Table('aircrafts')]` pada model `Aircraft`.
-- Tema memakai CSS variable + `data-theme` di `<html>` (tanpa rebuild per user).
+- Tema memakai CSS variable + `data-theme` di `<html>` (tanpa rebuild per user): default kertas (light), `data-theme="dark"` = papan tulis.
+- Gaya hand-drawn: token gambar (`--sketch-ink`, `--sketch-paper`, `--sketch-shadow`, `--sketch-accent`) + komponen `.card`, `.btn*`, `.input`, `.sketch-chip`, `.sketch-btn`, `.sketch-tabs`, `.sketch-sheet`, `.ink-divider`.

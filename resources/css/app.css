@@ -3,94 +3,46 @@
 @tailwind utilities;
 
 @layer base {
-    /* ---------- Theme tokens: DARK (default) ---------- */
+    /* =========================================================
+       Theme tokens — LIGHT (default) : "Sketchbook / Kertas"
+       ========================================================= */
     :root {
-        color-scheme: dark;
-
-        --c-ink-950: 18 18 18;
-        --c-ink-900: 26 26 26;
-        --c-ink-850: 31 31 31;
-        --c-ink-800: 36 36 36;
-        --c-ink-750: 42 42 42;
-        --c-ink-700: 54 54 54;
-
-        --c-gray-50: 249 250 251;
-        --c-gray-100: 243 244 246;
-        --c-gray-200: 229 231 235;
-        --c-gray-300: 209 213 219;
-        --c-gray-400: 156 163 175;
-        --c-gray-500: 107 114 128;
-        --c-gray-600: 75 85 99;
-        --c-gray-700: 55 65 81;
-        --c-gray-800: 31 41 55;
-        --c-gray-900: 17 24 39;
-
-        --c-fg: 249 250 251;
-
-        --c-cyan-300: 103 232 249;
-        --c-cyan-400: 34 211 238;
-        --c-cyan-500: 6 182 212;
-        --c-cyan-950: 8 51 68;
-
-        --c-amber-300: 252 211 77;
-        --c-amber-400: 251 191 36;
-        --c-amber-500: 245 158 11;
-
-        --c-red-200: 254 202 202;
-        --c-red-400: 248 113 113;
-        --c-red-500: 239 68 68;
-        --c-red-600: 220 38 38;
-        --c-red-700: 185 28 28;
-
-        --c-green-200: 187 247 208;
-        --c-green-300: 134 239 172;
-        --c-green-400: 74 222 128;
-        --c-green-500: 34 197 94;
-        --c-green-600: 22 163 74;
-
-        --scroll-track: #121212;
-        --scroll-thumb: #3f3f46;
-        --scroll-thumb-hover: #52525b;
-    }
-
-    /* ---------- Theme tokens: LIGHT ---------- */
-    [data-theme='light'] {
         color-scheme: light;
 
-        --c-ink-950: 245 246 248;
-        --c-ink-900: 255 255 255;
-        --c-ink-850: 248 250 252;
-        --c-ink-800: 241 245 249;
-        --c-ink-750: 232 236 242;
-        --c-ink-700: 203 213 225;
+        --c-ink-950: 244 239 225;
+        --c-ink-900: 255 252 244;
+        --c-ink-850: 250 245 232;
+        --c-ink-800: 243 235 217;
+        --c-ink-750: 235 226 206;
+        --c-ink-700: 200 187 163;
 
-        --c-gray-50: 248 250 252;
-        --c-gray-100: 15 23 42;
-        --c-gray-200: 30 41 59;
-        --c-gray-300: 51 65 85;
-        --c-gray-400: 71 85 105;
-        --c-gray-500: 100 116 139;
-        --c-gray-600: 148 163 184;
-        --c-gray-700: 203 213 225;
-        --c-gray-800: 226 232 240;
-        --c-gray-900: 15 23 42;
+        --c-gray-50: 42 34 24;
+        --c-gray-100: 42 34 24;
+        --c-gray-200: 56 46 33;
+        --c-gray-300: 84 70 52;
+        --c-gray-400: 122 106 84;
+        --c-gray-500: 148 130 106;
+        --c-gray-600: 172 156 132;
+        --c-gray-700: 205 193 171;
+        --c-gray-800: 219 207 186;
+        --c-gray-900: 42 34 24;
 
-        --c-fg: 15 23 42;
+        --c-fg: 38 30 20;
 
-        --c-cyan-300: 14 116 144;
-        --c-cyan-400: 8 145 178;
-        --c-cyan-500: 6 182 212;
-        --c-cyan-950: 207 250 254;
+        --c-cyan-300: 0 110 128;
+        --c-cyan-400: 0 140 160;
+        --c-cyan-500: 0 166 186;
+        --c-cyan-950: 214 240 240;
 
-        --c-amber-300: 180 83 9;
-        --c-amber-400: 217 119 6;
-        --c-amber-500: 245 158 11;
+        --c-amber-300: 146 78 6;
+        --c-amber-400: 180 98 8;
+        --c-amber-500: 214 120 12;
 
-        --c-red-200: 185 28 28;
-        --c-red-400: 220 38 38;
-        --c-red-500: 239 68 68;
-        --c-red-600: 220 38 38;
-        --c-red-700: 185 28 28;
+        --c-red-200: 160 32 24;
+        --c-red-400: 200 50 40;
+        --c-red-500: 224 70 56;
+        --c-red-600: 200 50 40;
+        --c-red-700: 160 32 24;
 
         --c-green-200: 22 101 52;
         --c-green-300: 21 128 61;
@@ -98,28 +50,120 @@
         --c-green-500: 34 197 94;
         --c-green-600: 22 163 74;
 
-        --scroll-track: #eef1f5;
-        --scroll-thumb: #cbd5e1;
-        --scroll-thumb-hover: #94a3b8;
+        --sketch-ink: #2e2618;
+        --sketch-shadow: rgba(46, 38, 24, 0.85);
+        --sketch-shadow-soft: rgba(46, 38, 24, 0.32);
+        --sketch-paper: #fffdf6;
+        --sketch-accent: #ffd35c;
+        --sketch-accent-strong: #f2b630;
+        --tex-dot: 46 38 24;
+        --tex-rule: 46 38 24;
+
+        --scroll-track: #f4efe1;
+        --scroll-thumb: #cdbfa6;
+        --scroll-thumb-hover: #b3a184;
+    }
+
+    /* =========================================================
+       Theme tokens — DARK : "Blackboard / Papan Tulis"
+       ========================================================= */
+    [data-theme='dark'] {
+        color-scheme: dark;
+
+        --c-ink-950: 30 38 34;
+        --c-ink-900: 39 48 43;
+        --c-ink-850: 45 55 49;
+        --c-ink-800: 53 64 57;
+        --c-ink-750: 62 75 67;
+        --c-ink-700: 92 108 97;
+
+        --c-gray-50: 246 242 231;
+        --c-gray-100: 243 238 226;
+        --c-gray-200: 228 223 209;
+        --c-gray-300: 203 200 186;
+        --c-gray-400: 166 173 160;
+        --c-gray-500: 137 148 136;
+        --c-gray-600: 112 124 113;
+        --c-gray-700: 80 94 84;
+        --c-gray-800: 58 70 62;
+        --c-gray-900: 246 242 231;
+
+        --c-fg: 244 240 228;
+
+        --c-cyan-300: 146 219 238;
+        --c-cyan-400: 111 195 219;
+        --c-cyan-500: 86 174 200;
+        --c-cyan-950: 28 55 64;
+
+        --c-amber-300: 255 224 138;
+        --c-amber-400: 245 205 100;
+        --c-amber-500: 217 171 63;
+
+        --c-red-200: 255 200 190;
+        --c-red-400: 255 154 138;
+        --c-red-500: 244 116 100;
+        --c-red-600: 217 87 74;
+        --c-red-700: 180 66 56;
+
+        --c-green-200: 190 240 204;
+        --c-green-300: 150 228 174;
+        --c-green-400: 110 214 148;
+        --c-green-500: 74 196 122;
+        --c-green-600: 44 166 92;
+
+        --sketch-ink: #e9e4d3;
+        --sketch-shadow: rgba(0, 0, 0, 0.55);
+        --sketch-shadow-soft: rgba(0, 0, 0, 0.35);
+        --sketch-paper: #2a342e;
+        --sketch-accent: #ffe08a;
+        --sketch-accent-strong: #f5cd64;
+        --tex-dot: 233 228 211;
+        --tex-rule: 233 228 211;
+
+        --scroll-track: #1e2622;
+        --scroll-thumb: #46554b;
+        --scroll-thumb-hover: #5a6c5f;
     }
 
     html {
+        font-size: 17px;
         @apply bg-ink-950;
     }
 
     body {
         @apply bg-ink-950 text-gray-200 antialiased;
+        background-image:
+            radial-gradient(rgb(var(--tex-dot) / 0.10) 1px, transparent 1.4px),
+            repeating-linear-gradient(0deg, transparent 0 31px, rgb(var(--tex-rule) / 0.055) 31px 32px);
+        background-size: 22px 22px, 100% 32px;
+        background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Caveat', 'Patrick Hand', 'Comic Sans MS', cursive;
+        letter-spacing: 0.2px;
+    }
+
+    h1 { line-height: 1.05; }
+    h1[class]:not(.text-7xl):not(.font-mono) { font-size: 2rem; }
+    h2.text-lg { font-size: 1.8rem; }
+    h3.text-base { font-size: 1.5rem; }
+
+    h2.uppercase, h3.uppercase, h4.uppercase,
+    h2.text-sm, h3.text-sm, h2.text-xs, h3.text-xs {
+        font-family: inherit;
+        letter-spacing: 0.06em;
     }
 
     ::selection {
-        @apply bg-cyan-500/30 text-white;
+        background: var(--sketch-accent);
+        color: #2a2114;
     }
 
     [x-cloak] {
         display: none !important;
     }
 
-    /* Slim theme-aware scrollbar */
     * {
         scrollbar-width: thin;
         scrollbar-color: var(--scroll-thumb) var(--scroll-track);
@@ -134,6 +178,7 @@
     *::-webkit-scrollbar-thumb {
         background: var(--scroll-thumb);
         border: 2px solid var(--scroll-track);
+        border-radius: 999px;
     }
     *::-webkit-scrollbar-thumb:hover {
         background: var(--scroll-thumb-hover);
@@ -142,31 +187,82 @@
 
 @layer components {
     .card {
-        @apply bg-ink-900 border border-gray-800 rounded-sm;
+        background: var(--sketch-paper);
+        border: 2px solid var(--sketch-ink);
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        box-shadow: 3px 4px 0 var(--sketch-shadow);
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-sm text-sm font-semibold transition-colors border border-transparent;
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold transition-all;
+        border: 2px solid var(--sketch-ink);
+        border-radius: 225px 18px 210px 15px / 15px 200px 18px 225px;
+        box-shadow: 2px 3px 0 var(--sketch-shadow);
+    }
+
+    .btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 4px 0 var(--sketch-shadow);
+    }
+
+    .btn:active {
+        transform: translate(1px, 2px);
+        box-shadow: 1px 1px 0 var(--sketch-shadow);
     }
 
     .btn-primary {
-        @apply btn bg-cyan-500 text-black hover:bg-cyan-400;
+        @apply btn;
+        background: var(--sketch-accent);
+        color: #2a2114;
+    }
+
+    .btn-primary:hover {
+        background: #ffe07d;
     }
 
     .btn-amber {
-        @apply btn bg-amber-400 text-black hover:bg-amber-300;
+        @apply btn;
+        background: var(--sketch-accent);
+        color: #2a2114;
     }
 
     .btn-outline {
-        @apply btn border-gray-700 text-gray-200 hover:border-gray-500 hover:bg-ink-800;
+        @apply btn;
+        background: var(--sketch-paper);
+        color: rgb(var(--c-gray-200));
+    }
+
+    .btn-outline:hover {
+        background: rgb(var(--c-ink-800));
     }
 
     .btn-danger {
-        @apply btn bg-red-600 text-white hover:bg-red-500;
+        @apply btn;
+        background: #f07a66;
+        color: #2a1410;
+    }
+
+    .btn-danger:hover {
+        background: #ff917d;
     }
 
     .input {
-        @apply block w-full rounded-sm border-gray-700 bg-ink-800 text-gray-100 placeholder-gray-500 focus:border-cyan-500 focus:ring-cyan-500/40 text-sm;
+        @apply block w-full text-sm;
+        background: var(--sketch-paper);
+        border: 2px solid var(--sketch-ink);
+        border-radius: 14px 6px 16px 8px / 8px 16px 6px 14px;
+        color: rgb(var(--c-gray-100));
+        padding: 0.5rem 0.75rem;
+    }
+
+    .input::placeholder {
+        color: rgb(var(--c-gray-500));
+    }
+
+    .input:focus {
+        outline: none;
+        border-color: rgb(var(--c-cyan-400));
+        box-shadow: 2px 3px 0 var(--sketch-shadow-soft);
     }
 
     .label {
@@ -178,15 +274,54 @@
     }
 
     .badge {
-        @apply inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-mono font-medium;
+        @apply inline-flex items-center px-2 py-0.5 text-xs font-mono font-medium;
+        border: 1.5px solid var(--sketch-ink);
+        border-radius: 999px;
+        background: var(--sketch-paper);
     }
 
     .badge-cyan {
-        @apply badge bg-cyan-500/10 text-cyan-300 border border-cyan-500/30;
+        @apply badge;
+        color: rgb(var(--c-cyan-300));
+        background: rgb(var(--c-cyan-950));
     }
 
     .badge-amber {
-        @apply badge bg-amber-500/10 text-amber-300 border border-amber-500/30;
+        @apply badge;
+        color: rgb(var(--c-amber-300));
+        background: rgb(var(--c-amber-500) / 0.18);
+    }
+
+    .sketch-chip {
+        @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-bold;
+        background: var(--sketch-paper);
+        color: rgb(var(--c-gray-100));
+        border: 1.5px solid var(--sketch-ink);
+        border-radius: 999px;
+        box-shadow: 1.5px 2px 0 var(--sketch-shadow);
+    }
+
+    .sketch-btn {
+        @apply flex h-11 w-11 items-center justify-center transition-transform;
+        background: var(--sketch-paper);
+        color: rgb(var(--c-gray-100));
+        border: 2px solid var(--sketch-ink);
+        border-radius: 225px 18px 210px 15px / 15px 200px 18px 225px;
+        box-shadow: 2px 3px 0 var(--sketch-shadow);
+    }
+
+    .sketch-btn:active {
+        transform: translate(1px, 2px);
+        box-shadow: 1px 1px 0 var(--sketch-shadow);
+    }
+
+    .sketch-fab {
+        @apply flex items-center justify-center;
+        background: var(--sketch-accent);
+        color: #2a2114;
+        border: 2px solid var(--sketch-ink);
+        border-radius: 225px 18px 210px 15px / 15px 200px 18px 225px;
+        box-shadow: 2px 3px 0 var(--sketch-shadow);
     }
 
     .feed-scroll {
@@ -196,4 +331,109 @@
     .feed-scroll::-webkit-scrollbar {
         display: none;
     }
+}
+
+/* =========================================================
+   Sketch chrome (after utilities so it wins)
+   ========================================================= */
+nav.sticky {
+    background: rgb(var(--c-ink-900) / 0.96) !important;
+    border-bottom: 2px solid var(--sketch-ink) !important;
+    box-shadow: 0 3px 0 var(--sketch-shadow-soft);
+}
+
+nav.fixed.inset-x-0.bottom-0 {
+    background: rgb(var(--c-ink-900)) !important;
+    border-top: 2px solid var(--sketch-ink) !important;
+}
+
+footer {
+    border-top: 2px solid var(--sketch-ink) !important;
+    background: rgb(var(--c-ink-900)) !important;
+}
+
+a.card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+a.card:nth-child(odd) {
+    rotate: 0.4deg;
+}
+a.card:nth-child(even) {
+    rotate: -0.5deg;
+}
+a.card:hover {
+    rotate: 0deg;
+    transform: translateY(-2px);
+    box-shadow: 5px 7px 0 var(--sketch-shadow);
+}
+
+thead.bg-ink-850 {
+    border-bottom: 2px solid var(--sketch-ink);
+}
+
+
+/* ---- Extra sketch helpers ---- */
+.ink-divider {
+    border-top: 2px dashed var(--sketch-ink);
+}
+
+.ink-divider-b {
+    border-bottom: 2px dashed var(--sketch-ink);
+}
+
+.sketch-frame {
+    border: 2px solid var(--sketch-ink);
+}
+
+.sketch-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    background: var(--sketch-paper);
+    border: 2px solid var(--sketch-ink);
+    border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+    box-shadow: 2px 3px 0 var(--sketch-shadow);
+}
+
+.sketch-tab {
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgb(var(--c-gray-300));
+    white-space: nowrap;
+}
+
+.sketch-tab:hover {
+    color: rgb(var(--c-fg));
+}
+
+.sketch-tab.is-active {
+    background: var(--sketch-accent);
+    color: #2a2114;
+}
+
+.sketch-sheet {
+    border-top: 2px solid var(--sketch-ink);
+    border-left: 2px solid var(--sketch-ink);
+    border-right: 2px solid var(--sketch-ink);
+    border-radius: 20px 10px 0 0;
+    background: rgb(var(--c-ink-900));
+    box-shadow: 0 -5px 0 var(--sketch-shadow-soft);
+}
+
+/* Select dropdown chevron (ink coloured per theme) */
+select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e2618' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.55rem center;
+    background-size: 1rem;
+    padding-right: 2.1rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+[data-theme='dark'] select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9e4d3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }

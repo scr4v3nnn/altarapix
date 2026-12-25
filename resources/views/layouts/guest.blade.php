@@ -9,9 +9,9 @@
         (function () {
             try {
                 var t = localStorage.getItem('altarapix-theme');
-                document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
             } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'light');
             }
         })();
     </script>
@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -32,7 +32,7 @@
     </div>
     <div class="flex min-h-screen flex-col items-center justify-center bg-ink-950 px-4 py-10">
         <a href="{{ route('home') }}" class="mb-8 flex items-center gap-2">
-            <span class="text-2xl font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
+            <span class="font-display text-3xl font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
         </a>
 
         <div class="card w-full max-w-md p-6 sm:p-8">

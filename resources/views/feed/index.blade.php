@@ -1,45 +1,45 @@
 <x-feed-layout>
     <x-slot name="title">{{ $scope === 'following' ? 'Following' : 'For You' }} · Feed | AltaraPix</x-slot>
 
-    <div class="relative h-[100dvh] w-full overflow-hidden bg-black">
-        {{-- Top overlay --}}
-        <header class="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-4 pb-10 pt-3">
-            <a href="{{ route('home') }}" class="pointer-events-auto flex shrink-0 items-center gap-2">
-                <svg class="h-6 w-6 text-[#22d3ee]" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
-                <span class="text-base font-bold text-white">Altara<span class="text-[#22d3ee]">Pix</span></span>
+    <div class="relative h-[100dvh] w-full overflow-hidden bg-ink-950">
+        {{-- Top bar --}}
+        <header class="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2">
+                <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
+                <span class="font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span></span>
             </a>
 
-            <div class="pointer-events-auto flex items-center gap-1 rounded-sm border border-white/15 bg-black/50 p-1 backdrop-blur">
-                <a href="{{ route('feed', ['scope' => 'for_you']) }}" class="rounded-sm px-3 py-1 text-xs font-semibold {{ $scope === 'for_you' ? 'bg-white text-black' : 'text-[#e5e7eb] hover:text-white' }}">For You</a>
-                <a href="{{ route('feed', ['scope' => 'following']) }}" class="rounded-sm px-3 py-1 text-xs font-semibold {{ $scope === 'following' ? 'bg-white text-black' : 'text-[#e5e7eb] hover:text-white' }}">Following</a>
+            <div class="sketch-tabs">
+                <a href="{{ route('feed', ['scope' => 'for_you']) }}" class="sketch-tab {{ $scope === 'for_you' ? 'is-active' : '' }}">For You</a>
+                <a href="{{ route('feed', ['scope' => 'following']) }}" class="sketch-tab {{ $scope === 'following' ? 'is-active' : '' }}">Following</a>
             </div>
 
-            <a href="{{ route('home') }}" class="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-black/50 text-[#e5e7eb] hover:text-white" title="Galeri" aria-label="Galeri">
+            <a href="{{ route('home') }}" class="sketch-btn h-9 w-9" title="Galeri" aria-label="Galeri">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             </a>
         </header>
 
         @if ($needsLogin)
             <div class="flex h-full items-center justify-center px-6">
-                <div class="w-full max-w-sm rounded-sm border border-white/10 bg-white/5 p-6 text-center backdrop-blur">
-                    <p class="text-base font-semibold text-white">Login untuk melihat Following</p>
-                    <p class="mt-1 text-sm text-[#9ca3af]">Ikuti spotter favoritmu dan lihat foto mereka di sini.</p>
+                <div class="card w-full max-w-sm rotate-[-0.6deg] p-6 text-center">
+                    <p class="text-2xl font-bold text-fg">Login untuk melihat Following</p>
+                    <p class="mt-1 text-sm text-gray-400">Ikuti spotter favoritmu dan lihat foto mereka di sini.</p>
                     <div class="mt-4 flex justify-center gap-2">
                         <a href="{{ route('login') }}" class="btn-primary">Login</a>
-                        <a href="{{ route('feed', ['scope' => 'for_you']) }}" class="rounded-sm border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20">For You</a>
+                        <a href="{{ route('feed', ['scope' => 'for_you']) }}" class="btn-outline">For You</a>
                     </div>
                 </div>
             </div>
         @elseif ($photos->isEmpty())
             <div class="flex h-full items-center justify-center px-6">
-                <div class="w-full max-w-sm rounded-sm border border-white/10 bg-white/5 p-6 text-center backdrop-blur">
+                <div class="card w-full max-w-sm rotate-[0.5deg] p-6 text-center">
                     @if ($scope === 'following')
-                        <p class="text-base font-semibold text-white">Belum ada foto dari yang kamu follow</p>
-                        <p class="mt-1 text-sm text-[#9ca3af]">Jelajahi galeri dan follow spotter yang kamu suka.</p>
+                        <p class="text-2xl font-bold text-fg">Belum ada foto dari yang kamu follow</p>
+                        <p class="mt-1 text-sm text-gray-400">Jelajahi galeri dan follow spotter yang kamu suka.</p>
                         <a href="{{ route('home') }}" class="btn-primary mt-4">Jelajahi Galeri</a>
                     @else
-                        <p class="text-base font-semibold text-white">Belum ada foto di feed</p>
-                        <p class="mt-1 text-sm text-[#9ca3af]">Jadilah yang pertama upload.</p>
+                        <p class="text-2xl font-bold text-fg">Belum ada foto di feed</p>
+                        <p class="mt-1 text-sm text-gray-400">Jadilah yang pertama upload.</p>
                         <a href="{{ route('photos.create') }}" class="btn-primary mt-4">Upload Foto</a>
                     @endif
                 </div>
@@ -59,11 +59,11 @@
 
         {{-- Comments bottom sheet --}}
         <div id="comment-sheet" class="fixed inset-0 z-50 hidden">
-            <div class="absolute inset-0 bg-black/60" data-sheet-close></div>
-            <div class="absolute inset-x-0 bottom-0 mx-auto flex max-h-[78dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-lg border border-b-0 border-gray-700 bg-ink-900 shadow-2xl">
-                <div class="flex items-center justify-between border-b border-gray-800 px-4 py-3">
-                    <h3 class="text-sm font-semibold text-fg" id="sheet-title">Komentar</h3>
-                    <button type="button" data-sheet-close class="flex h-8 w-8 items-center justify-center rounded-sm text-gray-400 hover:bg-ink-800 hover:text-fg" aria-label="Tutup">
+            <div class="absolute inset-0 bg-black/50" data-sheet-close></div>
+            <div class="sketch-sheet absolute inset-x-0 bottom-0 mx-auto flex max-h-[78dvh] w-full max-w-lg flex-col overflow-hidden">
+                <div class="ink-divider-b flex items-center justify-between px-4 py-3">
+                    <h3 class="text-2xl font-bold text-fg" id="sheet-title">Komentar</h3>
+                    <button type="button" data-sheet-close class="flex h-8 w-8 items-center justify-center text-gray-400 hover:text-fg" aria-label="Tutup">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <div id="feed-toast" class="pointer-events-none fixed left-1/2 top-5 z-[60] -translate-x-1/2 rounded-sm border border-white/15 bg-black/85 px-4 py-2 text-sm text-white opacity-0 shadow-xl transition-opacity duration-200"></div>
+        <div id="feed-toast" class="card pointer-events-none fixed left-1/2 top-5 z-[60] -translate-x-1/2 px-4 py-2 text-sm text-fg opacity-0 transition-opacity duration-200"></div>
     </div>
 
     @push('scripts')
@@ -147,7 +147,7 @@
                     var icon = btn.querySelector('.js-save-icon');
                     if (icon) {
                         icon.setAttribute('fill', data.saved ? 'currentColor' : 'none');
-                        icon.classList.toggle('text-[#22d3ee]', data.saved);
+                        icon.classList.toggle('text-amber-500', data.saved);
                     }
                     var lbl = btn.querySelector('.js-save-label');
                     if (lbl) lbl.textContent = data.saved ? 'Disimpan' : 'Simpan';

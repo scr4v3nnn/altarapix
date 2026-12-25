@@ -12,8 +12,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
-                mono: ['"JetBrains Mono"', ...defaultTheme.fontFamily.mono],
+                sans: ['"Patrick Hand"', 'Comic Sans MS', ...defaultTheme.fontFamily.sans],
+                mono: ['"Special Elite"', ...defaultTheme.fontFamily.mono],
+                display: ['Caveat', '"Patrick Hand"', 'Comic Sans MS', ...defaultTheme.fontFamily.sans],
             },
             // Theme-aware palette (CSS variables live in resources/css/app.css,
             // flipped by [data-theme="light"] on <html>).

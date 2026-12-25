@@ -2,7 +2,7 @@
 
 <button
     type="button"
-    x-data="{ theme: document.documentElement.getAttribute('data-theme') || 'dark' }"
+    x-data="{ theme: document.documentElement.getAttribute('data-theme') || 'light' }"
     @click="theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', theme); try { localStorage.setItem('altarapix-theme', theme); } catch (e) {}"
     {{ $attributes->merge(['class' => $class]) }}
     title="Ganti tema"

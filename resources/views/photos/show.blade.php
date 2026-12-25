@@ -29,7 +29,7 @@
             {{-- Left column: image + actions + comments --}}
             <div class="min-w-0">
                 <div class="card overflow-hidden">
-                    <img src="{{ photo_url($photo->image_path) }}" alt="{{ $ogTitle }}" class="max-h-[75vh] w-full bg-black object-contain">
+                    <img src="{{ photo_url($photo->image_path) }}" alt="{{ $ogTitle }}" class="max-h-[75vh] w-full bg-ink-800 object-contain">
                 </div>
 
                 {{-- Actions --}}

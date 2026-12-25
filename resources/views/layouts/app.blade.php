@@ -9,9 +9,9 @@
         (function () {
             try {
                 var t = localStorage.getItem('altarapix-theme');
-                document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
             } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'light');
             }
         })();
     </script>
@@ -39,7 +39,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
 
     <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -61,7 +61,7 @@
                 <div class="col-span-2 md:col-span-1">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2">
                         <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
-                        <span class="text-lg font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
+                        <span class="font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span></span>
                     </a>
                     <p class="mt-2 font-mono text-xs text-cyan-400/80">Pixels in the Clouds.</p>
                     <p class="mt-1 text-sm text-gray-400">Galeri &amp; database foto pesawat virtual.</p>
