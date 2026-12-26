@@ -33,17 +33,14 @@ if (! function_exists('photo_url')) {
 if (! function_exists('user_avatar_url')) {
     /**
      * Avatar display URL with priority:
-     * 1. users.avatar_url (external URL)
-     * 2. users.avatar_path (stored file, resolved via photo_url)
+     * 1. users.avatar_path (uploaded file, resolved via photo_url)
+     * 2. users.avatar_url (legacy external URL)
      * 3. local default avatar
      */
     function user_avatar_url(?object $user): string
     {
         if ($user) {
-            if (! empty($user->avatar_url)) {
-                return $user->avatar_url;
-            }
-
+            // 1. Uploaded avatar file (new behavior)
             if (! empty($user->avatar_path)) {
                 $url = photo_url($user->avatar_path);
 
@@ -51,12 +48,17 @@ if (! function_exists('user_avatar_url')) {
                     return $url;
                 }
             }
+
+            // 2. Legacy external URL fallback
+            if (! empty($user->avatar_url)) {
+                return $user->avatar_url;
+            }
         }
 
+        // 3. Default local avatar
         return asset('images/default-avatar.png');
     }
 }
-
 
 if (! function_exists('event_theme')) {
     /**

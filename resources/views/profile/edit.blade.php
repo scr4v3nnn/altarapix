@@ -78,15 +78,23 @@
                     @error('bio')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                 </div>
 
-                <div x-data="{ url: '{{ old('avatar_url', $user->avatar_url) }}' }">
-                    <label class="label" for="avatar_url">URL Foto Profil</label>
+                {{-- Avatar upload (file) dengan preview --}}
+                <div x-data="{
+                        preview: '{{ user_avatar_url($user) }}',
+                        onChange(e) {
+                            const file = e.target.files[0];
+                            if (file) preview = URL.createObjectURL(file);
+                        }
+                    }">
+                    <label class="label" for="avatar">Foto Profil</label>
                     <div class="mt-1 flex items-center gap-3">
-                        <img :src="url || '{{ user_avatar_url($user) }}'" alt="Preview avatar" class="h-12 w-12 rounded-sm border border-gray-700 object-cover">
-                        <input id="avatar_url" type="url" name="avatar_url" x-model="url" value="{{ old('avatar_url', $user->avatar_url) }}"
-                               placeholder="https://contoh.com/foto.jpg" class="input" maxlength="500">
+                        <img :src="preview" alt="Preview avatar" class="h-12 w-12 rounded-sm border border-gray-700 object-cover">
+                        <input id="avatar" type="file" name="avatar" accept=".jpg,.jpeg,.png,.webp"
+                               @change="onChange($event)"
+                               class="input file:mr-3 file:rounded-sm file:border-0 file:bg-ink-750 file:px-3 file:py-1.5 file:text-sm file:text-gray-200">
                     </div>
-                    <p class="mt-1 text-xs text-gray-500">Tempel URL gambar (http/https). Kosongkan untuk memakai avatar lama/default.</p>
-                    @error('avatar_url')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                    <p class="mt-1 text-xs text-gray-500">Opsional — .jpg / .jpeg / .png / .webp, maks 2MB. Gambar akan di-crop persegi 512×512.</p>
+                    @error('avatar')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                 </div>
 
                 <div>
@@ -94,9 +102,9 @@
                     @if ($user->cover_path)
                         <img src="{{ photo_url($user->cover_path) }}" alt="Cover" class="mb-2 h-24 w-full max-w-md rounded-sm border border-gray-700 object-cover">
                     @endif
-                    <input id="cover" type="file" name="cover" accept=".jpg,.jpeg,.png"
+                    <input id="cover" type="file" name="cover" accept=".jpg,.jpeg,.png,.webp"
                            class="input file:mr-3 file:rounded-sm file:border-0 file:bg-ink-750 file:px-3 file:py-1.5 file:text-sm file:text-gray-200">
-                    <p class="mt-1 text-xs text-gray-500">Opsional — .jpg / .jpeg / .png, maks 2MB.</p>
+                    <p class="mt-1 text-xs text-gray-500">Opsional — .jpg / .jpeg / .png / .webp, maks 2MB.</p>
                     @error('cover')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
                 </div>
 

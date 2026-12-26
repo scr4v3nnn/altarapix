@@ -9,7 +9,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\JpegEncoder;
+use Intervention\Image\ImageManager;
 
 class ProfileController extends Controller
 {
@@ -31,15 +35,16 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information (name, username, bio, avatar URL, cover).
+     * Update the user's profile information (name, username, email, bio, avatar file, cover).
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
         $data = $request->validated();
 
-        unset($data['cover']);
+        unset($data['cover'], $data['avatar']);
 
+        // Cover upload
         if ($request->hasFile('cover')) {
             if ($user->cover_path) {
                 Storage::disk(photo_disk())->delete($user->cover_path);
@@ -49,6 +54,28 @@ class ProfileController extends Controller
         }
 
         $user->fill($data);
+
+        // Avatar upload -> resize/crop 512x512, simpan ke photo_disk()
+        if ($request->hasFile('avatar')) {
+            $oldAvatar = $user->avatar_path;
+
+            $manager = new ImageManager(new Driver());
+            $image = $manager->decodePath($request->file('avatar')->getRealPath());
+            $image->cover(512, 512);
+
+            $newPath = 'avatars/'.$user->id.'_'.Str::uuid().'.jpg';
+            Storage::disk(photo_disk())->put(
+                $newPath,
+                $image->encode(new JpegEncoder(quality: 85))->toString()
+            );
+
+            $user->avatar_path = $newPath;
+            $user->avatar_url = null; // biar upload baru yang dipakai, bukan URL lama
+
+            if ($oldAvatar && $oldAvatar !== $newPath) {
+                Storage::disk(photo_disk())->delete($oldAvatar);
+            }
+        }
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;

@@ -48,7 +48,7 @@ RUN chmod -R 775 storage bootstrap/cache
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/opcache.ini /usr/local/etc/php/conf.d/zz-opcache.ini
-
+COPY docker/php.ini /usr/local/etc/php/conf.d/zz-php.ini
 EXPOSE 8080
 
 # JALANKAN OPTIMIZE CACHE, MIGRATE, LALU NYALAKAN SUPERVISOR
