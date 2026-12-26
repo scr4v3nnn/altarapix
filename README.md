@@ -89,6 +89,7 @@ Seeder juga mengisi 6 maskapai, 5 tipe pesawat, 5 bandara, dan 12 foto dummy.
 - **Profil publik** (`/u/{username}`) — cover, avatar (URL eksternal / foto / default), bio, statistik, follow, grid foto, tab **Disimpan** (khusus pemilik).
 - **Notifikasi** — like, komentar, balasan, follow, dan foto dihapus moderator; badge unread di navbar & bottom nav, polling ringan 60 detik.
 - **Tema** hand-drawn sketchbook: mode terang = kertas (default) & mode gelap = papan tulis (toggle, tersimpan di localStorage) + bottom nav mobile.
+- **Event accent** musiman: `config/event.php` (bisa dioverride `.env` `EVENT_THEME=natal`, `none` untuk mematikan, auto-expire lewat `until`) → `<html data-event="natal">` menambah aksen Natal & Tahun Baru (tombol merah, salju halus, topi santa di logo, lampu footer, sapaan, chip di POTW).
 - **About** (`/about`) — tentang komunitas, panduan singkat, Support AltaraPix (QRIS).
 
 **Upload**

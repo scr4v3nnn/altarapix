@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if (event_theme()) data-event="{{ event_theme() }}"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +32,10 @@
     </div>
     <div class="flex min-h-screen flex-col items-center justify-center bg-ink-950 px-4 py-10">
         <a href="{{ route('home') }}" class="mb-8 flex items-center gap-2">
-            <span class="font-display text-3xl font-bold text-fg">Altara<span class="text-cyan-400">Pix</span></span>
+            <svg class="h-7 w-7 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/>
+            </svg>
+            <span class="relative inline-block font-display text-3xl font-bold text-fg">Altara<span class="text-cyan-400">Pix</span><x-event-hat class="-right-2 -top-2 -z-10 h-7 w-8 rotate-[12deg]" /></span>
         </a>
 
         <div class="card w-full max-w-md p-6 sm:p-8">

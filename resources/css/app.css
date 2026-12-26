@@ -437,3 +437,91 @@ select.input {
 [data-theme='dark'] select.input {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9e4d3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
+
+/* =========================================================
+   Event accent — preset "natal" (Natal & Tahun Baru)
+   Aktif kalau <html data-event="natal"> (lihat config/event.php)
+   ========================================================= */
+[data-event='natal'] {
+    --sketch-accent: #d8452f;
+    --sketch-accent-strong: #bd3521;
+    --event-on-accent: #fff6e8;
+    --snow: 96 138 168;
+}
+
+[data-event='natal'][data-theme='dark'] {
+    --sketch-accent: #f0705a;
+    --sketch-accent-strong: #d95a44;
+    --event-on-accent: #2a1410;
+    --snow: 238 243 238;
+}
+
+[data-event='natal'] .btn-primary,
+[data-event='natal'] .btn-amber,
+[data-event='natal'] .sketch-fab,
+[data-event='natal'] .sketch-tab.is-active,
+[data-event='natal'] .event-chip {
+    background: var(--sketch-accent);
+    color: var(--event-on-accent);
+}
+
+[data-event='natal'] .btn-primary:hover,
+[data-event='natal'] .btn-amber:hover {
+    background: var(--sketch-accent-strong);
+}
+
+/* Pencil-drawn snowfall, behind the content */
+[data-event='natal'] body::after {
+    content: "";
+    position: fixed;
+    inset: -20% 0 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ffffff 0 2.4px, rgb(var(--sketch-ink) / 0.5) 2.9px 3.5px, transparent 4.3px),
+        radial-gradient(circle, #ffffff 0 1.5px, rgb(var(--sketch-ink) / 0.38) 1.9px 2.4px, transparent 3.1px),
+        radial-gradient(circle, rgb(var(--snow) / 0.6) 0 1.2px, transparent 1.8px);
+    background-size: 190px 190px, 118px 118px, 74px 74px;
+    background-position: 0 0, 60px 44px, 28px 20px;
+    animation: altara-snowfall 70s linear infinite;
+    opacity: 0.95;
+}
+
+@keyframes altara-snowfall {
+    from {
+        background-position: 0 0, 60px 44px, 28px 20px;
+    }
+    to {
+        background-position: 0 760px, 60px 700px, 28px 590px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-event='natal'] body::after {
+        animation: none;
+    }
+}
+
+/* Fairy lights along the footer edge */
+[data-event='natal'] footer {
+    position: relative;
+}
+
+[data-event='natal'] footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 14px;
+    background-image:
+        radial-gradient(circle, #fff7e6 0 1.4px, transparent 1.9px),
+        radial-gradient(circle, #e5543f 0 4px, transparent 4.8px),
+        radial-gradient(circle, #3aa468 0 4px, transparent 4.8px),
+        radial-gradient(circle, #e8b53a 0 4px, transparent 4.8px);
+    background-size: 34px 14px;
+    background-position: 0 4px, 0 4px, 11px 4px, 22px 4px;
+    background-repeat: repeat-x;
+    pointer-events: none;
+    opacity: 0.95;
+}

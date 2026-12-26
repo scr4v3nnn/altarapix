@@ -56,3 +56,42 @@ if (! function_exists('user_avatar_url')) {
         return asset('images/default-avatar.png');
     }
 }
+
+
+if (! function_exists('event_theme')) {
+    /**
+     * Slug event accent yang aktif (null kalau tidak ada / sudah lewat `until`).
+     */
+    function event_theme(): ?string
+    {
+        $active = config('event.active');
+
+        if (! $active || $active === 'none') {
+            return null;
+        }
+
+        $preset = config('event.presets.'.$active);
+
+        if (! is_array($preset)) {
+            return null;
+        }
+
+        if (! empty($preset['until']) && now()->greaterThan(\Illuminate\Support\Carbon::parse($preset['until'])->endOfDay())) {
+            return null;
+        }
+
+        return $active;
+    }
+}
+
+if (! function_exists('event_setting')) {
+    /**
+     * Ambil nilai dari preset event yang aktif (label / greeting / until).
+     */
+    function event_setting(string $key, mixed $default = null): mixed
+    {
+        $theme = event_theme();
+
+        return $theme ? config("event.presets.{$theme}.{$key}", $default) : $default;
+    }
+}

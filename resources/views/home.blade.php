@@ -11,6 +11,9 @@
                     @if (! empty($topWeekRange))
                         <span class="font-mono text-xs font-normal text-gray-500">{{ $topWeekRange }}</span>
                     @endif
+                    @if (event_theme())
+                        <span class="sketch-chip event-chip text-[11px] uppercase tracking-wide">{{ event_setting('label') }}</span>
+                    @endif
                 </h2>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     @foreach ($topPhotos as $p)

@@ -6,7 +6,7 @@
         <header class="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-4 py-3">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2">
                 <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
-                <span class="font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span></span>
+                <span class="relative inline-block font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span><x-event-hat class="-right-1.5 -top-1.5 -z-10 h-6 w-7 rotate-[12deg]" /></span>
             </a>
 
             <div class="sketch-tabs">

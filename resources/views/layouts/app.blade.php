@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if (event_theme()) data-event="{{ event_theme() }}"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,11 +61,14 @@
                 <div class="col-span-2 md:col-span-1">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2">
                         <svg class="h-6 w-6 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.5A1.5 1.5 0 0011.5 2a1.5 1.5 0 00-1.5 1.5v5l-8.5 5v2l8.5-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8.5 2.5z"/></svg>
-                        <span class="font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span></span>
+                        <span class="relative inline-block font-display text-2xl font-bold leading-none text-fg">Altara<span class="text-cyan-400">Pix</span><x-event-hat class="-right-1.5 -top-1.5 -z-10 h-6 w-7 rotate-[12deg]" /></span>
                     </a>
                     <p class="mt-2 font-mono text-xs text-cyan-400/80">Pixels in the Clouds.</p>
                     <p class="mt-1 text-sm text-gray-400">Galeri &amp; database foto pesawat virtual.</p>
                     <p class="mt-4 text-xs text-gray-600">&copy; {{ date('Y') }} AltaraPix</p>
+                    @if (event_theme())
+                        <p class="mt-1 font-display text-xl text-cyan-400">{{ event_setting('greeting') }}</p>
+                    @endif
                 </div>
 
                 {{-- Jelajahi --}}
